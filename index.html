@@ -1,0 +1,2002 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Amane Conseil et Courtage — Protégez ce qui compte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* PALETTE: LIGHT BLUE, GOLD, WHITE, RED */
+    --gold: #D4AF37;
+    --gold-hover: #B89528;
+    --gold-light: #FFF9E6;
+    --blue-light: #EBF3FC;
+    --blue-soft: #1E88E5;
+    --blue-deep: #0D47A1;
+    --red: #E53935;
+    --red-hover: #C62828;
+    --white: #FFFFFF;
+    --ink: #1C2536;
+    --muted: #5A6A85;
+    --line: rgba(30, 136, 229, 0.15);
+    
+    /* MODALS & MENUS */
+    --modal-dark: #121A24;
+    --dark-menu-bg: #0F172A;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--white);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden;}
+  h1,h2,h3,h4,h5{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-0.015em;color:var(--blue-deep);}
+  .eyebrow{font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:1rem;color:var(--gold);}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit;font-size:inherit;}
+  
+  .link-btn{position:relative;padding-bottom:2px;}
+  .link-btn::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold);transition:width 0.25s;}
+  .link-btn:hover::after{width:100%;}
+
+  nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 6%;position:sticky;top:0;
+    background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);z-index:100;border-bottom:1px solid var(--line);box-shadow: 0 4px 20px rgba(0,0,0,0.03);}
+  .logo{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;color:var(--blue-deep);}
+  .logo span{color:var(--gold);}
+  nav ul{list-style:none;display:flex;gap:2.2rem;font-size:0.95rem;font-weight:500;}
+  
+  .nav-actions{display:flex;gap:0.8rem;align-items:center;}
+  .nav-cta{background:var(--gold);color:var(--white);padding:0.65rem 1.4rem;border-radius:6px;font-size:0.88rem;font-weight:600;
+    transition:all 0.2s;box-shadow:0 3px 10px rgba(212,175,55,0.3);}
+  .nav-cta:hover{background:var(--gold-hover);transform:translateY(-1px);}
+  
+  .nav-sinistre{background:transparent;color:var(--red);border:1.5px solid var(--red);padding:0.6rem 1.2rem;border-radius:6px;
+    font-size:0.88rem;font-weight:600;transition:all 0.2s;}
+  .nav-sinistre:hover{background:var(--red);color:var(--white);}
+
+  /* HAMBURGER BUTTON (MOBILE) */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 1001;
+    background: none;
+    border: none;
+    padding: 5px;
+  }
+  .hamburger span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background-color: var(--blue-deep);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  /* --- SLIDE-IN MOBILE MENU --- */
+  .mobile-menu-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background-color: var(--dark-menu-bg);
+    z-index: 999;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex; flex-direction: column; color: var(--white); overflow: hidden;
+  }
+  .mobile-menu-overlay.active { transform: translateX(0); }
+  .mobile-menu-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 2rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .mobile-menu-header h2 { color: var(--gold); font-family: 'Inter', sans-serif; font-size: 1.6rem; font-weight: 700; }
+  .mobile-menu-close { font-size: 2.2rem; color: var(--gold); cursor: pointer; background: none; border: none; }
+
+  .mobile-menu-content { flex: 1; overflow-y: auto; padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .menu-item-group { border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 1rem; }
+  .menu-header-btn {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    font-size: 1.2rem; font-weight: 600; color: rgba(255, 255, 255, 0.9); padding: 0.8rem 0; text-align: left;
+  }
+  .menu-header-btn .arrow-icon { font-size: 0.8rem; transition: transform 0.3s ease; color: var(--gold); }
+  .menu-header-btn.open .arrow-icon { transform: rotate(180deg); }
+  
+  .menu-collapse-panel {
+    max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+    display: flex; flex-direction: column; gap: 0.8rem; padding-left: 1rem;
+  }
+  .submenu-item { font-size: 1rem; color: rgba(255, 255, 255, 0.7); padding: 0.4rem 0; display: block; cursor: pointer; }
+  .submenu-item:hover { color: var(--gold); }
+
+  .inner-accordion-btn {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    color: var(--blue-soft); font-size: 1.1rem; font-weight: 600; padding: 0.6rem 0;
+  }
+  .inner-accordion-btn .inner-arrow { font-size: 0.8rem; transition: transform 0.3s; }
+  .inner-accordion-btn.open .inner-arrow { transform: rotate(180deg); }
+  .inner-collapse-panel {
+    max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+    display: flex; flex-direction: column; gap: 0.5rem; padding-left: 1rem; border-left: 1.5px solid var(--gold);
+  }
+  .inner-collapse-panel a { font-size: 0.95rem; color: rgba(255, 255, 255, 0.65); padding: 0.3rem 0; display: block; }
+  .inner-collapse-panel a:hover { color: var(--white); }
+
+  .static-menu-link {
+    font-size: 1.2rem; font-weight: 600; color: rgba(255, 255, 255, 0.9);
+    padding: 0.8rem 0; display: block; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .mobile-menu-footer { background-color: var(--blue-soft); padding: 1.5rem 2rem; display: flex; justify-content: flex-end; }
+  .mobile-menu-footer .btn-devis-online {
+    background: var(--gold); color: var(--white); padding: 0.8rem 1.8rem; border-radius: 25px; font-weight: 600; font-size: 0.95rem;
+  }
+
+  /* HERO SECTION */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:center;padding:4rem 6%;overflow:hidden;isolation:isolate;}
+  .hero::before{content:'';position:absolute;inset:0;z-index:-2;
+    background:linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-soft) 60%, #1565C0 100%);}
+  .hero::after{content:'';position:absolute;inset:0;z-index:-1;opacity:0.15;
+    background-image:radial-gradient(var(--gold) 1px, transparent 1px);background-size:24px 24px;}
+  .hero-text{max-width:660px;position:relative;z-index:2;}
+  .tagline-pill{display:inline-block;background:rgba(212,175,55,0.18);border:1px solid var(--gold);
+    color:var(--gold-light);font-size:0.82rem;font-weight:600;letter-spacing:0.04em;padding:0.4rem 1rem;border-radius:20px;margin-bottom:1.2rem;}
+  .hero .eyebrow{color:var(--gold);display:block;margin-top:0.4rem;}
+  .hero h1{font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:1.08;margin:1rem 0 1.4rem;color:var(--white);}
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero p{color:rgba(255,255,255,0.9);font-size:1.1rem;max-width:500px;margin-bottom:2.2rem;}
+  .cta-row{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;}
+  
+  .btn-primary{background:var(--gold);color:var(--white);padding:1rem 2.2rem;border-radius:6px;font-weight:700;font-size:0.95rem;
+    transition:all 0.25s;box-shadow:0 4px 15px rgba(212,175,55,0.4);}
+  .btn-primary:hover{background:var(--gold-hover);transform:translateY(-2px);}
+  
+  .btn-recall{background:transparent;border:1.5px solid var(--white);color:var(--white);padding:1rem 1.8rem;border-radius:6px;font-weight:600;
+    font-size:0.95rem;transition:all 0.25s;}
+  .btn-recall:hover{background:var(--white);color:var(--blue-deep);}
+
+  .emblem-wrap{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:min(28vw,280px);z-index:1;
+    filter:drop-shadow(0 15px 35px rgba(0,0,0,0.25));}
+  .emblem-wrap svg{width:100%;height:auto;}
+  .emblem-pop{animation:pop 0.9s cubic-bezier(.2,1.4,.4,1) both 0.25s;}
+  @keyframes pop{from{opacity:0;transform:scale(0.7) rotate(-6deg);}to{opacity:1;transform:scale(1) rotate(0);}}
+
+  section{padding:6rem 6%;}
+  .section-head{max-width:600px;margin-bottom:3rem;}
+  .section-head h2{font-size:clamp(1.9rem,3.2vw,2.7rem);margin-top:0.6rem;}
+
+  /* ABOUT */
+  #about { background: var(--blue-light); }
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+  .about-grid p{color:var(--muted);margin-bottom:1rem;font-size:1.02rem;}
+  .about-images{display: grid;grid-template-columns: 1fr 1fr 1fr;gap:0.8rem;}
+  .about-images img{width:100%;height:180px;object-fit:cover;border-radius: 12px;box-shadow:0 10px 25px rgba(0,0,0,0.1);}
+
+  /* PRODUCTS TOGGLE */
+  .toggle-row{display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem;}
+  .toggle-btn{padding:0.7rem 1.6rem;border-radius:25px;font-weight:600;font-size:0.92rem;border:1.5px solid var(--line);
+    color:var(--muted);transition:all 0.2s;}
+  .toggle-btn.active{background:var(--blue-soft);border-color:var(--blue-soft);color:var(--white);box-shadow:0 4px 12px rgba(30,136,229,0.3);}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;}
+  
+  .card{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--gold);padding:2.2rem 1.8rem;border-radius:8px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.02);transition:all 0.25s;}
+  .card[data-product] { cursor: pointer; }
+  .card:nth-child(3n+2){border-top-color:var(--blue-soft);}
+  .card:nth-child(3n+3){border-top-color:var(--blue-deep);}
+  .card:hover{transform:translateY(-6px);box-shadow:0 16px 28px rgba(30,136,229,0.12);}
+  
+  .card .badge{width:2.6rem;height:2.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:var(--gold);color:var(--white);font-family:'IBM Plex Mono',monospace;font-size:0.85rem;font-weight:600;margin-bottom:1.1rem;}
+  .card:nth-child(3n+2) .badge{background:var(--blue-soft);}
+  .card:nth-child(3n+3) .badge{background:var(--blue-deep);}
+  .card h3{font-size:1.25rem;margin-bottom:0.5rem;}
+  .card p{color:var(--muted);font-size:0.92rem;margin-bottom:1rem;}
+  .card .discover{color:var(--blue-soft);font-weight:600;font-size:0.88rem;display:inline-block;margin-top:0.5rem;}
+  .products-panel{display:none;}
+  .products-panel.active{display:block;}
+
+  .stats{display:flex;gap:3rem;justify-content:space-around;flex-wrap:wrap;padding:4rem 6%;background:var(--blue-deep);color:var(--white);}
+  .stat h3{font-family:'Fraunces',serif;font-size:2.8rem;color:var(--gold);}
+  .stat p{color:rgba(255,255,255,0.8);font-size:0.9rem;}
+
+  /* AVANTAGES */
+  .avantages{background:var(--blue-light);}
+  .avantages .eyebrow{color:var(--gold);}
+  .avantages h2{color:var(--blue-deep);}
+  .benefits-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;margin-top:2.5rem;}
+  .benefit{background:var(--white);border-radius:8px;padding:2rem 1.6rem;position:relative;padding-left:5rem;min-height:6rem;
+    display:flex;align-items:center;box-shadow:0 4px 15px rgba(0,0,0,0.03);border:1px solid var(--line);}
+  .benefit .num{position:absolute;left:1.4rem;top:50%;transform:translateY(-50%);width:2.8rem;height:2.8rem;border-radius:50%;
+    background:var(--gold);color:var(--white);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;
+    font-size:1.2rem;font-weight:700;}
+  .benefit h3{color:var(--ink);font-size:1.05rem;}
+
+  /* CONTACT */
+  .contact{background:var(--blue-deep);color:var(--white);}
+  .contact .eyebrow{color:var(--gold);}
+  .contact h3{color:var(--white);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
+  form{display:flex;flex-direction:column;gap:1rem;}
+  input,select,textarea{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:var(--white);
+    padding:0.9rem 1rem;border-radius:6px;font-family:'Inter',sans-serif;font-size:0.93rem;}
+  input::placeholder,textarea::placeholder{color:rgba(255,255,255,0.5);}
+  select option{color:var(--ink);}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent;}
+  button[type="submit"]{background:var(--gold);color:var(--white);border:none;padding:1rem;border-radius:6px;font-weight:700;
+    cursor:pointer;font-size:0.95rem;transition:all 0.2s;box-shadow:0 4px 15px rgba(212,175,55,0.3);}
+  button[type="submit"]:hover{background:var(--gold-hover);}
+  .contact-info p{color:rgba(255,255,255,0.8);margin-bottom:0.9rem;font-size:0.95rem;}
+  .contact-info h3{margin-bottom:1rem;font-size:1.8rem;}
+  .contact-info .block-title{color:var(--gold);font-weight:600;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.06em;
+    margin:1.4rem 0 0.4rem;}
+
+  /* SOCIAL & APP LINKS */
+  .social-links-row{display:flex;gap:0.7rem;flex-wrap:wrap;margin-top:0.4rem;}
+  .social-icon-link{width:2.6rem;height:2.6rem;display:flex;align-items:center;justify-content:center;
+    transition:all 0.2s;}
+  .social-icon-link svg{width:100%;height:100%;display:block;}
+  .social-icon-link:hover{transform:translateY(-2px);}
+  .app-links-row{display:flex;gap:0.7rem;flex-wrap:wrap;margin-top:0.4rem;}
+  .app-badge-link{display:inline-flex;align-items:center;gap:0.6rem;background:#000;
+    border:1px solid rgba(255,255,255,0.3);color:var(--white);padding:0.45rem 0.9rem;border-radius:8px;
+    transition:all 0.2s;}
+  .app-badge-link:hover{border-color:rgba(255,255,255,0.6);transform:translateY(-2px);}
+  .app-badge-link svg{width:1.7rem;height:1.7rem;flex-shrink:0;}
+  .app-badge-text{display:flex;flex-direction:column;line-height:1.15;}
+  .app-badge-text .small-line{font-size:0.62rem;font-weight:400;color:rgba(255,255,255,0.85);}
+  .app-badge-text .big-line{font-size:0.98rem;font-weight:600;color:var(--white);}
+
+  /* GENERAL MODAL OVERLAY */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(13, 71, 161, 0.4);
+    backdrop-filter: blur(6px); z-index: 1000; display: flex;
+    align-items: center; justify-content: center; opacity: 0;
+    pointer-events: none; transition: opacity 0.3s ease; padding: 1rem;
+  }
+  .modal-overlay.active { opacity: 1; pointer-events: auto; }
+  
+  .modal-container {
+    background: var(--white); width: 100%; max-width: 680px;
+    max-height: 85vh; border-radius: 12px; overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2); transform: translateY(20px);
+    transition: transform 0.3s ease; position: relative;
+  }
+  .modal-overlay.active .modal-container { transform: translateY(0); }
+  
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem; background: var(--white);
+    border-radius: 50%; width: 2.2rem; height: 2.2rem; display: flex;
+    align-items: center; justify-content: center; font-weight: bold;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 10; font-size: 1.2rem; color: var(--ink); cursor: pointer;
+  }
+
+  /* SINISTRE MODAL DESIGN */
+  .sinistre-modal { max-width: 720px; background: var(--white); border-radius: 16px; }
+  .sinistre-hero {
+    background: linear-gradient(135deg, var(--red), var(--red-hover));
+    color: var(--white); padding: 2.2rem 2rem; text-align: center;
+    border-top-left-radius: 16px; border-top-right-radius: 16px;
+  }
+  .sinistre-hero h2 { color: var(--white); font-family: 'Inter', sans-serif; font-size: 1.6rem; font-weight: 700; text-transform: uppercase; }
+  .sinistre-tabs { display: flex; overflow-x: auto; background: var(--blue-light); border-bottom: 1px solid var(--line); }
+  .sinistre-tab-btn {
+    padding: 1rem 1.2rem; font-size: 0.88rem; font-weight: 600; color: var(--muted);
+    white-space: nowrap; border-bottom: 3px solid transparent; transition: all 0.2s;
+  }
+  .sinistre-tab-btn.active { color: var(--red); border-bottom-color: var(--red); background: var(--white); }
+  .sinistre-content-panel { display: none; padding: 2rem; }
+  .sinistre-content-panel.active { display: block; }
+  .sinistre-box-info { background: var(--blue-light); border-left: 4px solid var(--blue-soft); padding: 1.2rem; border-radius: 6px; margin-bottom: 1.5rem; }
+  .sinistre-box-info p { font-size: 0.95rem; color: var(--blue-deep); font-weight: 500; }
+  .sinistre-list { list-style: none; margin-bottom: 1.5rem; }
+  .sinistre-list li { position: relative; padding-left: 1.5rem; margin-bottom: 0.8rem; font-size: 0.93rem; color: var(--ink); }
+  .sinistre-list li::before { content: "•"; position: absolute; left: 0; color: var(--gold); font-size: 1.4rem; line-height: 1; top: -2px; }
+
+  /* DARK RECALL MODAL STYLES */
+  .dark-modal { background: var(--modal-dark); color: var(--white); max-width: 500px; padding: 2.5rem 2rem; border-radius: 16px; }
+  .dark-modal .modal-close { background: rgba(255,255,255,0.1); color: var(--white); }
+  .dark-modal h2 { color: var(--gold); font-family: 'Inter', sans-serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .dark-modal .subtitle { font-size: 0.92rem; color: rgba(255,255,255,0.7); margin-bottom: 2rem; }
+  .dark-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .dark-form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .dark-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .dark-form label { font-size: 0.88rem; font-weight: 500; color: var(--white); }
+  .dark-form input, .dark-form select {
+    background: #1A2332; border: 1px solid rgba(255,255,255,0.15); color: var(--white);
+    padding: 0.75rem 1.2rem; border-radius: 25px; font-size: 0.9rem; width: 100%;
+  }
+  .dark-form input::placeholder { color: rgba(255,255,255,0.3); }
+  .dark-form-checkbox { display: flex; gap: 0.8rem; align-items: flex-start; }
+  .dark-form-checkbox label { font-size: 0.76rem; color: rgba(255,255,255,0.6); }
+  .btn-submit-dark {
+    background: var(--gold); color: var(--white); font-weight: 600; font-size: 0.95rem;
+    padding: 0.75rem 2rem; border-radius: 25px; width: fit-content; margin-top: 0.5rem; transition: background 0.2s;
+  }
+  .btn-submit-dark:hover { background: var(--gold-hover); }
+
+  /* OTHER MODAL LAYOUTS */
+  .modal-hero-img {
+    width: 100%; height: 220px; background-size: cover; background-position: center;
+    background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.hab-img {
+    background-image: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.pro-img {
+    background-image: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.hirafi-img {
+    background-image: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.immeuble-img {
+    background-image: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.chasse-img {
+    background-image: url('https://images.unsplash.com/photo-1533158307587-828f0a76ef46?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.ia-img {
+    background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.edu-img {
+    background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.health-img {
+    background-image: url('https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.sante-intl-img {
+    background-image: url('https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.obseques-img {
+    background-image: url('https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.scolarite-img {
+    background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.corps-img {
+    background-image: url('https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.transport-facultes-img {
+    background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.transport-marchandises-img {
+    background-image: url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.bris-machines-img {
+    background-image: url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.risques-info-img {
+    background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.chantiers-img {
+    background-image: url('https://images.unsplash.com/photo-1541976590-713941681591?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.sante-collective-img {
+    background-image: url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.travail-img {
+    background-image: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.hotel-img {
+    background-image: url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.entreprises-img {
+    background-image: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.perte-exploitation-img {
+    background-image: url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.incendie-img {
+    background-image: url('https://images.unsplash.com/photo-1543393985-6cc61c645f60?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.ecole-img {
+    background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.rc-img {
+    background-image: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.auto-img {
+    background-image: url('https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80');
+  }
+  .modal-hero-img.individuelle-img {
+    background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80');
+  }
+  
+  .modal-header-text { padding: 1.5rem 1.5rem 0.5rem; text-align: center; }
+  .modal-header-text h2 { font-size: 1.8rem; margin-bottom: 0.2rem; color: var(--blue-deep); }
+  .modal-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  
+  .modal-cible-banner {
+    background: linear-gradient(135deg, var(--blue-soft), var(--blue-deep));
+    color: var(--white); padding: 1.8rem; border-radius: 8px; position: relative; overflow: hidden;
+  }
+  .modal-cible-banner h4 { font-family: 'Inter', sans-serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--gold); }
+  .modal-cible-banner p { font-size: 1rem; opacity: 0.95; max-width: 85%; margin-bottom: 1.4rem; }
+  
+  .modal-btn-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .modal-inner-btn {
+    background: var(--gold); color: var(--white); padding: 0.7rem 1.5rem;
+    border-radius: 25px; font-size: 0.9rem; font-weight: 600; border: none; transition: background 0.2s;
+  }
+  .modal-inner-btn:hover { background: var(--gold-hover); }
+
+  .modal-feature-card {
+    background: var(--blue-light); border-radius: 10px; padding: 2rem 1.6rem; text-align: center;
+  }
+  .modal-feature-card .feature-tag { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.8rem;
+    color: var(--blue-deep); text-transform: uppercase; letter-spacing: 0.05em; }
+  .modal-feature-card h3 { font-size: 1.4rem; margin: 0.5rem 0 0.8rem; color: var(--blue-deep); }
+  .modal-feature-card p { color: var(--muted); font-size: 0.92rem; max-width: 440px; margin: 0 auto; }
+
+  .modal-garanties-header { text-align: center; margin-bottom: 1.4rem; }
+  .modal-garanties-header .dash-eyebrow { color: var(--gold); font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 0.95rem; }
+  .modal-garanties-header h4 { color: var(--white); font-size: 1.4rem; margin: 0.4rem 0 0.8rem; }
+  .modal-garanties-header p { color: rgba(255,255,255,0.85); font-size: 0.9rem; max-width: 480px; margin: 0 auto; }
+
+  .modal-btn-secondary {
+    background: transparent; color: var(--white); border: 1.5px solid var(--white); padding: 0.7rem 1.5rem;
+    border-radius: 25px; font-size: 0.9rem; font-weight: 600; transition: all 0.2s;
+  }
+  .modal-btn-secondary:hover { background: var(--white); color: var(--blue-deep); }
+
+  .modal-section-title { font-size: 1.5rem; text-align: center; color: var(--blue-deep); margin-top: 0.5rem; font-weight: 700;}
+  
+  .modal-garanties-section { background: var(--blue-deep); color: var(--white); padding: 2rem 1.5rem; border-radius: 8px; }
+  .modal-garanties-section h4 { color: var(--gold); text-align: center; font-size: 1.4rem; margin-bottom: 0.4rem; }
+  
+  .garantie-box { background: var(--white); color: var(--ink); border-radius: 8px; padding: 1.5rem; text-align: center; margin-bottom: 1.1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+  .garantie-box h5 { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--blue-deep); margin-bottom: 0.8rem; }
+  .garantie-box ul { list-style: none; text-align: left; display: inline-block; width: 100%; }
+  .garantie-box ul li { font-size: 0.9rem; margin-bottom: 0.5rem; position: relative; padding-left: 1.4rem; color: var(--ink); min-height: 1.2rem; }
+  .garantie-box ul li::before { content: '•'; position: absolute; left: 0; color: var(--blue-soft); font-weight: bold; font-size: 1.2rem; line-height: 1; }
+
+  /* BÉNÉFICES AUTO & HABITATION & PRO MAKTAB & HIRAFI & IMMEUBLE & CHASSE */
+  .benefits-cards-grid { display: flex; flex-direction: column; gap: 1rem; }
+  .b-card {
+    background: var(--blue-light); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.4rem;
+    display: flex; gap: 1.2rem; align-items: flex-start; transition: transform 0.2s;
+  }
+  .b-card:hover { transform: translateY(-2px); }
+  .b-card-icon {
+    width: 44px; height: 44px; border-radius: 8px; background: var(--white); display: flex;
+    align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .b-card-tag { font-size: 0.72rem; font-weight: 700; color: var(--blue-soft); text-transform: uppercase; letter-spacing: 0.05em; }
+  .b-card-title { font-size: 1.05rem; font-weight: 700; color: var(--blue-deep); margin: 0.1rem 0 0.3rem; }
+  .b-card-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.4; }
+
+  footer{padding:3rem 6% 2rem;background:var(--blue-deep);color:rgba(255,255,255,0.7);}
+  .footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-bottom:2.5rem;}
+  .footer-grid h4{color:var(--gold);font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:1rem;}
+  .footer-grid p, .footer-grid a{display:block;font-size:0.88rem;margin-bottom:0.5rem;color:rgba(255,255,255,0.75);}
+  .footer-grid a:hover{color:var(--white);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:1.5rem;display:flex;justify-content:space-between;
+    flex-wrap:wrap;gap:1rem;font-size:0.82rem;}
+
+  /* RESPONSIVE DESIGN */
+  @media(max-width:920px){
+    nav ul{display:none;}
+    .nav-actions{display:none;}
+    .hamburger { display: flex; }
+  }
+  @media(max-width:820px){
+    .cards{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .benefits-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .emblem-wrap{position:static;transform:none;width:34vw;margin:2.2rem 0 0;}
+    .hero{flex-direction:column;align-items:flex-start;padding-top:3.2rem;}
+    .about-images{grid-template-columns: 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Al Amane <span>Conseil et Courtage</span></div>
+  <ul>
+    <li><button class="link-btn" data-scroll="about">À propos</button></li>
+    <li><button class="link-btn" data-scroll="services">Produits</button></li>
+    <li><button class="link-btn" data-scroll="contact">Contact</button></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-sinistre" id="navSinistreBtn">En cas de sinistre</button>
+    <button class="nav-cta" data-scroll="contact">Devis gratuit</button>
+  </div>
+  
+  <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- SLIDE-IN MOBILE MENU -->
+<div class="mobile-menu-overlay" id="mobileMenu">
+  <div class="mobile-menu-header">
+    <h2>Menu</h2>
+    <button class="mobile-menu-close" id="closeMobileMenu">&times;</button>
+  </div>
+  
+  <div class="mobile-menu-content">
+    <div class="menu-item-group">
+      <button class="menu-header-btn">
+        À propos de nous
+        <span class="arrow-icon">▼</span>
+      </button>
+      <div class="menu-collapse-panel">
+        <span class="submenu-item" data-scroll-mobile="about">Qui sommes-nous ?</span>
+        <span class="submenu-item" data-scroll-mobile="avantages">Nos points forts</span>
+      </div>
+    </div>
+    
+    <div class="menu-item-group">
+      <button class="menu-header-btn">
+        Nos produits
+        <span class="arrow-icon">▼</span>
+      </button>
+      <div class="menu-collapse-panel">
+        <div style="width: 100%;">
+          <button class="inner-accordion-btn">
+            Particuliers
+            <span class="inner-arrow">▼</span>
+          </button>
+          <div class="inner-collapse-panel">
+            <a href="#" class="mobile-product-link" data-prod="auto">Multirisque Auto+</a>
+            <a href="#" class="mobile-product-link" data-prod="habitation">Multirisque Habitation El Manzili</a>
+            <a href="#" class="mobile-product-link" data-prod="pro_maktab">Multirisques Pro AL MAKTAB</a>
+            <a href="#" class="mobile-product-link" data-prod="hirafi">Multirisques Hirafi</a>
+            <a href="#" class="mobile-product-link" data-prod="immeuble">Multirisque Immeuble</a>
+            <a href="#" class="mobile-product-link" data-prod="rc_chasse">Responsabilité Civile Chasse</a>
+            <a href="#" class="mobile-product-link" data-prod="individuelle_accident">Individuelle Accident</a>
+            <a href="#" class="mobile-product-link" data-prod="hayat_education">Hayat Education</a>
+            <a href="#" class="mobile-product-link" data-prod="hayat_education_particulier">Hayat Education Particulier</a>
+            <a href="#" class="mobile-product-link" data-prod="maladie_complementaire">Assurance Maladie Complémentaire</a>
+            <a href="#" class="mobile-product-link" data-prod="sante_international">Assurance Santé International</a>
+            <a href="#" class="mobile-product-link" data-prod="obseques">Assurance Obsèques</a>
+            <a href="#" class="mobile-product-link" data-prod="frais_scolarite">Assurance Frais de Scolarité</a>
+          </div>
+        </div>
+
+        <div style="width: 100%;">
+          <button class="inner-accordion-btn">
+            Entreprises
+            <span class="inner-arrow">▼</span>
+          </button>
+          <div class="inner-collapse-panel">
+            <a href="#" class="mobile-product-link" data-prod="rc_generale">Responsabilité Civile</a>
+            <a href="#" class="mobile-product-link" data-prod="rc_scolaire">Responsabilité Civile Scolaire</a>
+            <a href="#" class="mobile-product-link" data-prod="incendie">Assurance Incendie (Explosion)</a>
+            <a href="#" class="mobile-product-link" data-prod="perte_exploitation">Perte d'Exploitation</a>
+            <a href="#" class="mobile-product-link" data-prod="multirisque_entreprises">Multirisque Entreprises</a>
+            <a href="#" class="mobile-product-link" data-prod="hotels_restaurants">Multirisque Hôtels — Restaurants</a>
+            <a href="#" class="mobile-product-link" data-prod="accident_travail">Accident de Travail</a>
+            <a href="#" class="mobile-product-link" data-prod="risques_chantiers">Tous Risques Chantiers ALBINAA</a>
+            <a href="#" class="mobile-product-link" data-prod="sante_collective">Assurance Maladie Complémentaire (Entreprise)</a>
+            <a href="#" class="mobile-product-link" data-prod="bris_machines">Bris de Machines</a>
+            <a href="#" class="mobile-product-link" data-prod="risques_informatiques">Tous Risques Informatiques</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <a href="#" class="static-menu-link" data-scroll-mobile="about">Actualités et événements</a>
+    <a href="#" class="static-menu-link" id="mobileSinistreLink" style="color: var(--red);">En cas de sinistre ⚠️</a>
+  </div>
+  
+  <div class="mobile-menu-footer">
+    <button class="btn-devis-online" data-scroll-mobile="contact">Devis en ligne</button>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="tagline-pill">Sécurité · Confiance · Sérénité · Tranquillité</span>
+    <p class="eyebrow">Courtier d'assurance — Maroc</p>
+    <h1>Ce qui vous protège<br>ne devrait jamais<br>être <em>compliqué</em>.</h1>
+    <p>Auto, habitation, santé, entreprise — un seul interlocuteur pour comparer, souscrire et être accompagné au quotidien.</p>
+    <div class="cta-row">
+      <button class="btn-primary" data-scroll="contact">Demander un devis</button>
+      <button class="btn-recall" id="heroRecallBtn">Me faire rappeler</button>
+    </div>
+  </div>
+  <div class="emblem-wrap" aria-hidden="true">
+    <svg class="emblem-pop" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 8 L188 42 L188 108 C188 162 152 202 100 214 C48 202 12 162 12 108 L12 42 Z" fill="#FFF"/>
+      <path d="M100 8 L188 42 L188 108 C188 162 152 202 100 214 Z" fill="var(--gold-light)"/>
+      <path d="M62 112 L90 140 L142 78" fill="none" stroke="var(--gold)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <p class="eyebrow">Qui sommes-nous</p>
+    <h2>Bienvenue chez Al Amane Conseil et Courtage</h2>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p><strong>AL AMANE CONSEIL ET COURTAGE</strong> est une société spécialisée dans le conseil, l'étude et la gestion en assurance.</p>
+      <p>Elle couvre toutes les branches du secteur, allant des garanties les plus courantes aux produits les plus complexes. Fondée en <strong>2018</strong>, la société s'engage à fournir des solutions d'assurance adaptées aux besoins de ses clients, qu'ils soient particuliers, groupes de particuliers ou entreprises.</p>
+    </div>
+    <div class="about-images">
+      <img src="tswira1.jpeg">
+      <img src="tswira2.jpeg">
+      <img src="tswira3.jpeg">
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-head">
+    <p class="eyebrow">Nos couvertures</p>
+    <h2>Des solutions pour chaque profil</h2>
+  </div>
+  <div class="toggle-row">
+    <button class="toggle-btn active" data-tab="particuliers">Particuliers (13)</button>
+    <button class="toggle-btn" data-tab="entreprises">Entreprises (14)</button>
+  </div>
+
+  <!-- PARTICULIERS -->
+  <div class="products-panel active" data-panel="particuliers">
+    <div class="cards">
+      <div class="card" data-product="auto"><div class="badge">01</div><h3>Multirisques Auto+</h3><p>Responsabilité civile, tous risques, assistance dépannage 24/7, garanties conducteur.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="habitation"><div class="badge">02</div><h3>Multirisques Habitation El Manzili</h3><p>Une protection complète et modulable pour votre habitat et tous vos proches.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="pro_maktab"><div class="badge">03</div><h3>Multirisques Pro AL MAKTAB</h3><p>Protection sur-mesure pour les bureaux, cabinets et espaces professionnels.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="hirafi"><div class="badge">04</div><h3>Multirisques Hirafi</h3><p>Une couverture spécialement conçue pour les artisans et professionnels indépendants.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="immeuble"><div class="badge">05</div><h3>Multirisque Immeuble</h3><p>Protection complète pour les immeubles et leurs parties communes.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="rc_chasse"><div class="badge">06</div><h3>Responsabilité Civile Chasse</h3><p>Garantit l'ensemble des risques liés à la pratique de la chasse en toute sécurité.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="individuelle_accident"><div class="badge">07</div><h3>Individuelle Accident</h3><p>Une protection financière en cas d'accident corporel pouvant entraîner la mort ou une infirmité.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="hayat_education"><div class="badge">08</div><h3>Hayat Education</h3><p>Anticipez l'avenir de vos enfants avec une épargne sur mesure.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="hayat_education_particulier"><div class="badge">09</div><h3>Hayat Education Particulier</h3><p>Formule personnalisée pour prémunir le cursus scolaire de vos proches.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="maladie_complementaire"><div class="badge">10</div><h3>Assurance Maladie Complémentaire</h3><p>Couverture optimale des frais médicaux, hospitalisation et pharmacie.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="sante_international"><div class="badge">11</div><h3>Assurance Santé International</h3><p>Prise en charge médicale complète lors de vos déplacements à l'étranger.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="obseques"><div class="badge">12</div><h3>Assurance Obsèques</h3><p>Accompagnement et soutien financier pour soulager vos proches.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="frais_scolarite"><div class="badge">13</div><h3>Assurance Frais de Scolarité</h3><p>Garantit la continuité de la scolarité de vos enfants face aux aléas de la vie.</p><span class="discover">Voir détails →</span></div>
+    </div>
+  </div>
+
+  <!-- ENTREPRISES -->
+  <div class="products-panel" data-panel="entreprises">
+    <div class="cards">
+      <div class="card" data-product="rc_generale"><div class="badge">01</div><h3>Responsabilité Civile</h3><p>Couvre les dommages causés à des tiers durant l'activité de votre entreprise.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="rc_scolaire"><div class="badge">02</div><h3>Responsabilité Civile Scolaire</h3><p>Dédiée aux établissements pour couvrir les activités des élèves et enseignants.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="incendie"><div class="badge">03</div><h3>Assurance Incendie (Explosion)</h3><p>Protection optimale de vos locaux, équipements et stocks contre les incendies.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="perte_exploitation"><div class="badge">04</div><h3>Perte d'Exploitation</h3><p>Maintien de vos revenus en cas d'interruption d'activité suite à un sinistre.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="multirisque_entreprises"><div class="badge">05</div><h3>Multirisque Entreprises</h3><p>Une couverture globale sur-mesure pensée pour sécuriser toute votre activité.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="hotels_restaurants"><div class="badge">06</div><h3>Multirisque Hôtels — Restaurants</h3><p>Solutions complètes dédiées aux besoins spécifiques du secteur CHR.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="accident_travail"><div class="badge">07</div><h3>Accident de Travail</h3><p>Protection obligatoire et garanties essentielles pour l'ensemble de vos salariés.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="sante_collective"><div class="badge">08</div><h3>Assurance Maladie Complémentaire</h3><p>Couverture de santé collective pour la protection de vos collaborateurs.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="risques_chantiers"><div class="badge">09</div><h3>Tous Risques Chantiers ALBINAA</h3><p>Sécurisez l'intégralité de vos projets de construction et de chantier.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="risques_informatiques"><div class="badge">10</div><h3>Tous Risques Informatiques</h3><p>Couverture dédiée à vos matériels informatiques, serveurs et données.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="bris_machines"><div class="badge">11</div><h3>Bris de Machines</h3><p>Garantit votre outil de production et vos équipements industriels.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="transport_marchandises"><div class="badge">12</div><h3>Assurance Transport des marchandises</h3><p>Protection de vos biens et fret durant le transport logistique.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="transport_facultes"><div class="badge">13</div><h3>Assurance Transport Facultés</h3><p>Couverture spécialisée pour l'import-export et l'acheminement maritime/aérien.</p><span class="discover">Voir détails →</span></div>
+      <div class="card" data-product="corps"><div class="badge">14</div><h3>Assurance Corps</h3><p>Protection des navires et embarcations contre les risques de navigation.</p><span class="discover">Voir détails →</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- POPUP PRODUCT DETAILS -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal-container">
+    <button class="modal-close" id="closeModal">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- DARK RECALL POPUP -->
+<div class="modal-overlay" id="recallModal">
+  <div class="modal-container dark-modal">
+    <button class="modal-close" id="closeRecallModal">&times;</button>
+    <h2>Me faire rappeler</h2>
+    <p class="subtitle">Complétez ce formulaire et nous vous recontacterons très rapidement !</p>
+    
+    <form id="darkRecallForm" class="dark-form">
+      <div class="dark-form-group">
+        <label>Produit désiré</label>
+        <select id="recall_produit" required>
+          <option value="" disabled selected>Choisir un produit...</option>
+          <option value="Multirisques Auto+">Multirisques Auto+</option>
+          <option value="Multirisques Habitation El Manzili">Multirisques Habitation El Manzili</option>
+          <option value="Multirisques Pro AL MAKTAB">Multirisques Pro AL MAKTAB</option>
+          <option value="Multirisques Hirafi">Multirisques Hirafi</option>
+          <option value="Multirisque Immeuble">Multirisque Immeuble</option>
+          <option value="Responsabilité Civile Chasse">Responsabilité Civile Chasse</option>
+          <option value="Individuelle Accident">Individuelle Accident</option>
+          <option value="Hayat Education">Hayat Education</option>
+          <option value="Hayat Education Particulier">Hayat Education Particulier</option>
+          <option value="Assurance Maladie Complémentaire">Assurance Maladie Complémentaire</option>
+          <option value="Assurance Santé International">Assurance Santé International</option>
+          <option value="Assurance Obsèques">Assurance Obsèques</option>
+          <option value="Assurance Frais de Scolarité">Assurance Frais de Scolarité</option>
+          <option value="Responsabilité Civile Scolaire">Responsabilité Civile Scolaire</option>
+          <option value="Responsabilité Civile">Responsabilité Civile</option>
+          <option value="Assurance Incendie (Explosion)">Assurance Incendie (Explosion)</option>
+          <option value="Accident de Travail">Accident de Travail</option>
+          <option value="Perte d'Exploitation">Perte d'Exploitation</option>
+          <option value="Multirisque Entreprises">Multirisque Entreprises</option>
+          <option value="Multirisque Hôtels — Restaurants">Multirisque Hôtels — Restaurants</option>
+          <option value="Bris de Machines">Bris de Machines</option>
+          <option value="Tous Risques Informatiques">Tous Risques Informatiques</option>
+          <option value="Tous Risques Chantiers ALBINAA">Tous Risques Chantiers ALBINAA</option>
+          <option value="Assurance Maladie Complémentaire (Entreprise)">Assurance Maladie Complémentaire (Entreprise)</option>
+        </select>
+      </div>
+
+      <div class="dark-form-row">
+        <div class="dark-form-group">
+          <label>Prénom</label>
+          <input type="text" id="recall_prenom" placeholder="Prénom" required>
+        </div>
+        <div class="dark-form-group">
+          <label>Nom</label>
+          <input type="text" id="recall_nom" placeholder="Nom" required>
+        </div>
+      </div>
+
+      <div class="dark-form-row">
+        <div class="dark-form-group">
+          <label>Téléphone</label>
+          <input type="tel" id="recall_tel" placeholder="Tél" required>
+        </div>
+        <div class="dark-form-group">
+          <label>Créneau</label>
+          <select id="recall_creneau">
+            <option value="Pas de préférence">Pas de préférence</option>
+            <option value="Matin (8h30 - 12h00)">Matin (8h30 - 12h00)</option>
+            <option value="Après-midi (14h00 - 18h00)">Après-midi (14h00 - 18h00)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dark-form-checkbox">
+        <input type="checkbox" id="checkTerms" required>
+        <label for="checkTerms">J'accepte le traitement de mes données pour être rappelé.</label>
+      </div>
+
+      <button type="submit" class="btn-submit-dark">Envoyer via WhatsApp 💬</button>
+    </form>
+  </div>
+</div>
+
+<!-- SINISTRE POPUP -->
+<div class="modal-overlay" id="sinistreModal">
+  <div class="modal-container sinistre-modal">
+    <button class="modal-close" id="closeSinistreModal">&times;</button>
+    <div class="sinistre-hero">
+      <h2>Déclarer un Sinistre</h2>
+    </div>
+    
+    <div class="sinistre-tabs">
+      <button class="sinistre-tab-btn active" data-sinistre-tab="acc-materiel">Accident Matériel</button>
+      <button class="sinistre-tab-btn" data-sinistre-tab="acc-corporel">Accident Corporel</button>
+      <button class="sinistre-tab-btn" data-sinistre-tab="vol">Déclarer le Vol</button>
+      <button class="sinistre-tab-btn" data-sinistre-tab="delais">Délais Légaux</button>
+    </div>
+
+    <div class="sinistre-content-panel active" id="acc-materiel">
+      <div class="sinistre-box-info">
+        <p>Contactez le service assistance au <a href="tel:0522464644" style="color:var(--blue-soft);font-weight:600;">05-22-46-46-44</a> (24h/24 et 7j/7).</p>
+      </div>
+      <ul class="sinistre-list">
+        <li>Établissez sereinement votre constat amiable.</li>
+        <li>Faites remorquer votre véhicule si l'immobilisation est nécessaire.</li>
+        <li>Transmettez-nous le document via WhatsApp ou Email.</li>
+      </ul>
+    </div>
+
+    <div class="sinistre-content-panel" id="acc-corporel">
+      <div class="sinistre-box-info">
+        <p>Appelez immédiatement la <strong>Protection Civile</strong> ou les secours locaux.</p>
+      </div>
+      <ul class="sinistre-list">
+        <li>Un procès-verbal doit être rédigé par la Police ou Gendarmerie.</li>
+        <li>Conservez précieusement le récépissé fourni par les autorités.</li>
+      </ul>
+    </div>
+
+    <div class="sinistre-content-panel" id="vol">
+      <ul class="sinistre-list">
+        <li>Déposez une plainte sous <strong>48 heures</strong> auprès du commissariat le plus proche.</li>
+        <li>Envoyez-nous le récépissé de dépôt de plainte dès sa réception.</li>
+      </ul>
+    </div>
+
+    <div class="sinistre-content-panel" id="delais">
+      <div class="sinistre-box-info">
+        <p>Le délai maximal pour déclarer un accident auto est de <strong>5 jours</strong>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="avantages" id="avantages">
+  <div class="section-head">
+    <p class="eyebrow">Pourquoi choisir Al Amane Conseil et Courtage</p>
+    <h2>Vos avantages au quotidien</h2>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit"><span class="num">1</span><h3>Protection Financière</h3></div>
+    <div class="benefit"><span class="num">2</span><h3>Tranquillité D'esprit</h3></div>
+    <div class="benefit"><span class="num">3</span><h3>Assistance et Accompagnement</h3></div>
+    <div class="benefit"><span class="num">4</span><h3>Obligation Légale et Conformité</h3></div>
+  </div>
+</section>
+
+<!-- SECTION CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p class="eyebrow">Contact</p>
+      <h3>Parlons de vos besoins</h3>
+      <p class="block-title">Adresse</p>
+      <p>Magasin n°4 al fath n°7, secteur al majd, Laayada - Salé</p>
+      <p class="block-title">Email</p>
+      <p>alamanecourtage@gmail.com</p>
+      <p class="block-title">Téléphone</p>
+      <p>0607-277966</p>
+      <p class="block-title">Suivez-nous</p>
+      <div class="social-links-row">
+        <a href="https://web.facebook.com/profile.php?id=61593223013768" target="_blank" rel="noopener" class="social-icon-link" aria-label="Facebook"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M22.7 20.6h-2.9V31h-4.3V20.6H13.6v-3.7h1.9v-2.3c0-2.9 1.3-4.7 4.7-4.7h2.9v3.7h-1.8c-1.3 0-1.4.5-1.4 1.4l0 1.9h3.3l-.5 3.7z" fill="#1877F2"/></svg></a>
+        <a href="https://www.instagram.com/al_amane_conseil_et_courtage?igsh=MXN6dWwzMTNmYmJxbw%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="social-icon-link" aria-label="Instagram"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="9" fill="#fff" stroke="#fff" stroke-width="2"/><rect x="10" y="10" width="20" height="20" rx="6" fill="none" stroke="#1C2536" stroke-width="2.2"/><circle cx="20" cy="20" r="5" fill="none" stroke="#1C2536" stroke-width="2.2"/><circle cx="26.3" cy="13.7" r="1.3" fill="#1C2536"/></svg></a>
+      </div>
+    </div>
+    
+    <form id="quoteForm">
+      <input type="text" id="wa_nom" placeholder="Nom complet" required>
+      <input type="tel" id="wa_tel" placeholder="Téléphone" required>
+      <select id="wa_type" required>
+        <option value="" disabled selected>Type d'assurance</option>
+        <option value="Auto">Auto</option>
+        <option value="Habitation">Habitation</option>
+        <option value="Chasse">Chasse</option>
+        <option value="Individuelle Accident">Individuelle Accident</option>
+        <option value="Hayat Education">Hayat Education</option>
+        <option value="Hayat Education Particulier">Hayat Education Particulier</option>
+        <option value="Santé">Santé</option>
+        <option value="Assurance Santé International">Assurance Santé International</option>
+        <option value="Assurance Obsèques">Assurance Obsèques</option>
+        <option value="Assurance Frais de Scolarité">Assurance Frais de Scolarité</option>
+        <option value="Responsabilité Civile Scolaire">Responsabilité Civile Scolaire</option>
+        <option value="Responsabilité Civile">Responsabilité Civile</option>
+        <option value="Assurance Incendie (Explosion)">Assurance Incendie (Explosion)</option>
+        <option value="Accident de Travail">Accident de Travail</option>
+        <option value="Perte d'Exploitation">Perte d'Exploitation</option>
+        <option value="Multirisque Entreprises">Multirisque Entreprises</option>
+        <option value="Multirisque Hôtels — Restaurants">Multirisque Hôtels — Restaurants</option>
+        <option value="Bris de Machines">Bris de Machines</option>
+        <option value="Tous Risques Informatiques">Tous Risques Informatiques</option>
+        <option value="Tous Risques Chantiers ALBINAA">Tous Risques Chantiers ALBINAA</option>
+        <option value="Assurance Maladie Complémentaire (Entreprise)">Assurance Maladie Complémentaire (Entreprise)</option>
+        <option value="Entreprise">Entreprise</option>
+      </select>
+      <textarea id="wa_msg" placeholder="Votre message..." rows="3"></textarea>
+      <button type="submit" id="submitFormBtn">Envoyer la demande</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Al Amane Conseil et Courtage</h4>
+      <p>Cabinet de courtage basé à Salé, accompagnant particuliers et professionnels.</p>
+    </div>
+    <div>
+      <h4>Liens Rapides</h4>
+      <button class="link-btn" data-scroll="about" style="display:block;margin-bottom:0.5rem;color:rgba(255,255,255,0.8);">À propos</button>
+      <button class="link-btn" data-scroll="services" style="display:block;margin-bottom:0.5rem;color:rgba(255,255,255,0.8);">Nos produits</button>
+      <button class="link-btn" data-scroll="contact" style="display:block;color:rgba(255,255,255,0.8);">Contact</button>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Magasin n°4 al fath n°7, secteur al majd, Laayada - Salé</p>
+      <p>alamanecourtage@gmail.com</p>
+      <p>0607-277966</p>
+      <div class="social-links-row" style="margin-top:0.8rem;">
+        <a href="https://www.facebook.com/share/19Dcu4R9WF/?mibextid=wwXIfr" target="_blank" rel="noopener" class="social-icon-link" aria-label="Facebook"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M22.7 20.6h-2.9V31h-4.3V20.6H13.6v-3.7h1.9v-2.3c0-2.9 1.3-4.7 4.7-4.7h2.9v3.7h-1.8c-1.3 0-1.4.5-1.4 1.4l0 1.9h3.3l-.5 3.7z" fill="#1877F2"/></svg></a>
+        <a href="https://www.instagram.com/assurance_al_amane" target="_blank" rel="noopener" class="social-icon-link" aria-label="Instagram"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="9" fill="#fff" stroke="#fff" stroke-width="2"/><rect x="10" y="10" width="20" height="20" rx="6" fill="none" stroke="#1C2536" stroke-width="2.2"/><circle cx="20" cy="20" r="5" fill="none" stroke="#1C2536" stroke-width="2.2"/><circle cx="26.3" cy="13.7" r="1.3" fill="#1C2536"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Al Amane Conseil et Courtage. Tous droits réservés.</p>
+    <p>Mentions légales · Confidentialité</p>
+  </div>
+</footer>
+
+<script>
+  // NUMÉRO WHATSAPP CIBLE
+  var TARGET_PHONE = "212607277966";
+
+  // FORMULAIRE PRINCIPAL (CONTACT)
+  document.getElementById('quoteForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var nom = document.getElementById('wa_nom').value;
+    var tel = document.getElementById('wa_tel').value;
+    var type = document.getElementById('wa_type').value;
+    var msg = document.getElementById('wa_msg').value;
+
+    var texte = "Bonjour Al Amane Conseil et Courtage,%0A%0A" +
+                "Nouveau message depuis le site Web :%0A" +
+                "• *Nom complet :* " + encodeURIComponent(nom) + "%0A" +
+                "• *Téléphone :* " + encodeURIComponent(tel) + "%0A" +
+                "• *Type d'assurance :* " + encodeURIComponent(type) + "%0A" +
+                "• *Message :* " + encodeURIComponent(msg);
+
+    var url = "https://wa.me/" + TARGET_PHONE + "?text=" + texte;
+    window.open(url, '_blank');
+  });
+
+  // FORMULAIRE "ME FAIRE RAPPELER"
+  document.getElementById('darkRecallForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var produit = document.getElementById('recall_produit').value;
+    var prenom = document.getElementById('recall_prenom').value;
+    var nom = document.getElementById('recall_nom').value;
+    var tel = document.getElementById('recall_tel').value;
+    var creneau = document.getElementById('recall_creneau').value;
+
+    var texte = "Bonjour Al Amane Conseil et Courtage,%0A%0A" +
+                "Demande de rappel :%0A" +
+                "• *Client :* " + encodeURIComponent(prenom + " " + nom) + "%0A" +
+                "• *Téléphone :* " + encodeURIComponent(tel) + "%0A" +
+                "• *Produit :* " + encodeURIComponent(produit) + "%0A" +
+                "• *Créneau souhaité :* " + encodeURIComponent(creneau);
+
+    var url = "https://wa.me/" + TARGET_PHONE + "?text=" + texte;
+    window.open(url, '_blank');
+  });
+
+  // MODALS & NAVIGATION LOGIC
+  var recallModal = document.getElementById('recallModal');
+  var closeRecallModalBtn = document.getElementById('closeRecallModal');
+  var productModal = document.getElementById('productModal');
+  var closeModalBtn = document.getElementById('closeModal');
+  var sinistreModal = document.getElementById('sinistreModal');
+  var closeSinistreModalBtn = document.getElementById('closeSinistreModal');
+
+  var mobileMenu = document.getElementById('mobileMenu');
+  var hamburgerBtn = document.getElementById('hamburgerBtn');
+  var closeMobileMenuBtn = document.getElementById('closeMobileMenu');
+
+  function openRecallPopup() {
+    productModal.classList.remove('active');
+    sinistreModal.classList.remove('active');
+    mobileMenu.classList.remove('active');
+    recallModal.classList.add('active');
+  }
+
+  function openSinistrePopup() {
+    productModal.classList.remove('active');
+    recallModal.classList.remove('active');
+    mobileMenu.classList.remove('active');
+    sinistreModal.classList.add('active');
+  }
+
+  hamburgerBtn.addEventListener('click', function() { mobileMenu.classList.add('active'); });
+  closeMobileMenuBtn.addEventListener('click', function() { mobileMenu.classList.remove('active'); });
+
+  document.querySelectorAll('[data-scroll-mobile]').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      var targetId = el.getAttribute('data-scroll-mobile');
+      var targetSection = document.getElementById(targetId);
+      if(targetSection) {
+        mobileMenu.classList.remove('active');
+        setTimeout(function() { targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300);
+      }
+    });
+  });
+
+  document.getElementById('mobileSinistreLink').addEventListener('click', function(e) {
+    e.preventDefault(); openSinistrePopup();
+  });
+
+  document.querySelectorAll('.menu-header-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var panel = btn.nextElementSibling;
+      var isOpen = btn.classList.contains('open');
+
+      document.querySelectorAll('.menu-header-btn').forEach(function(otherBtn) {
+        if(otherBtn !== btn) {
+          otherBtn.classList.remove('open');
+          otherBtn.nextElementSibling.style.maxHeight = '0px';
+        }
+      });
+
+      if (isOpen) {
+        btn.classList.remove('open'); panel.style.maxHeight = '0px';
+      } else {
+        btn.classList.add('open'); panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  document.querySelectorAll('.inner-accordion-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var panel = btn.nextElementSibling;
+      var parentPanel = btn.closest('.menu-collapse-panel');
+      var isOpen = btn.classList.contains('open');
+
+      if (isOpen) {
+        btn.classList.remove('open'); panel.style.maxHeight = '0px';
+      } else {
+        btn.classList.add('open'); panel.style.maxHeight = panel.scrollHeight + 'px';
+        if (parentPanel) { parentPanel.style.maxHeight = (parentPanel.scrollHeight + panel.scrollHeight) + 'px'; }
+      }
+    });
+  });
+
+  document.getElementById('heroRecallBtn').addEventListener('click', function(e) {
+    e.preventDefault(); openRecallPopup();
+  });
+
+  closeRecallModalBtn.addEventListener('click', function(){ recallModal.classList.remove('active'); });
+  closeModalBtn.addEventListener('click', function(){ productModal.classList.remove('active'); });
+  document.getElementById('navSinistreBtn').addEventListener('click', function(e){ e.preventDefault(); openSinistrePopup(); });
+  closeSinistreModalBtn.addEventListener('click', function(){ sinistreModal.classList.remove('active'); });
+
+  document.querySelectorAll('.sinistre-tab-btn').forEach(function(tabBtn) {
+    tabBtn.addEventListener('click', function() {
+      document.querySelectorAll('.sinistre-tab-btn').forEach(function(b){ b.classList.remove('active'); });
+      document.querySelectorAll('.sinistre-content-panel').forEach(function(p){ p.classList.remove('active'); });
+      tabBtn.classList.add('active');
+      document.getElementById(tabBtn.getAttribute('data-sinistre-tab')).classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('[data-scroll]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = document.getElementById(btn.getAttribute('data-scroll'));
+      if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+
+  document.querySelectorAll('.toggle-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.toggle-btn').forEach(function(b){ b.classList.remove('active'); });
+      document.querySelectorAll('.products-panel').forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelector('.products-panel[data-panel="'+btn.getAttribute('data-tab')+'"]').classList.add('active');
+    });
+  });
+
+  // PRODUCT DATA STRUCTURE
+  var productData = {
+    auto: {
+      type: "auto",
+      title: "Multirisques Auto+",
+      subTitle: "Protection globale et responsabilité civile",
+      heroImg: "auto-img",
+      cible: "Toutes les personnes possédant un véhicule à moteur à 2, 3 ou 4 roues.",
+      benefits: [
+        { icon: "🚗", tag: "Réparation et Indemnisation", title: "Un Large Choix pour Vous", desc: "L'assurance Multirisques Auto+ offre à l'assuré un large choix de garanties adaptées à ses propres exigences." },
+        { icon: "🏷️", tag: "Associez et Économisez", title: "Souscrivez et Économisez 25%", desc: "L'assuré économise 25% sur son assurance habitation El Manzili s'il souscrit une assurance automobile auprès de notre cabinet." },
+        { icon: "🛠️", tag: "Faites votre choix", title: "Une Protection Flexible et Rapide", desc: "Avec la Multirisques Auto+, profitez en cas de sinistre d'une indemnisation rapide ou d'une réparation auprès d'un garage conventionné." }
+      ],
+      garantieHeading: "Comparez et choisissez la garantie qui vous ressemble",
+      garantieSubHeading: "Découvrez les garanties de notre Assurance Multirisques Auto+ grâce à notre comparatif des options disponibles.",
+      garantiesBoxes: [
+        { icon: "🚗", title: "Responsabilité Civile" },
+        { icon: "🛠️", title: "Dommages Collision" },
+        { icon: "🔥", title: "Vol et Incendie" },
+        { icon: "🆘", title: "Assistance 24/7" }
+      ]
+    },
+    habitation: {
+      type: "habitation",
+      title: "Multirisques Habitation El Manzili",
+      subTitle: "Une protection complète pour votre habitat et vos proches",
+      heroImg: "hab-img",
+      cible: "Tout propriétaire, copropriétaire ou locataire d’un appartement, d’une maison individuelle ou d’une villa à usage d’habitation.",
+      garantieHeading: "Comparez et choisissez la garantie qui vous ressemble",
+      garantieSubHeading: "Multirisque Habitation El Manzili vous offre une protection complète à travers trois catégories de garanties adaptées à vos besoins.",
+      garantiesBoxes: [
+        { icon: "✅", title: "Garanties Obligatoires" },
+        { icon: "⚖️", title: "Garanties de Responsabilité" },
+        { icon: "➕", title: "Garanties Annexes" }
+      ],
+      benefits: [
+        { icon: "🛡️", tag: "FORMULE TOUT-EN-UN", title: "Une protection tout-en-un", desc: "Une offre claire : toutes vos garanties regroupées en un seul contrat." },
+        { icon: "⚙️", tag: "PROTECTION COMPLÈTE DU PATRIMOINE", title: "Travaillez en toute tranquillité", desc: "Une couverture idéale pour sécuriser votre patrimoine professionnel et travailler en toute tranquillité." }
+      ]
+    },
+    pro_maktab: {
+      type: "pro_maktab",
+      title: "Multirisques Pro AL MAKTAB",
+      subTitle: "Protection sur mesure pour la reprise rapide de votre activité",
+      heroImg: "pro-img",
+      cible: "Tout propriétaire ou locataire des locaux à usages bureaux",
+      benefits: [
+        { icon: "🛡️", tag: "FORMULE TOUT-EN-UN", title: "Plusieurs garanties réunies", desc: "Une formule simple : plusieurs garanties en un seul contrat." },
+        { icon: "⚙️", tag: "PROTECTION COMPLÈTE DU PATRIMOINE", title: "Exercez votre métier en toute sérénité", desc: "Une protection optimale du patrimoine professionnel afin d'exercer son métier avec sérénité." }
+      ],
+      garantieHeading: "Comparez et choisissez la garantie qui vous ressemble",
+      garantieSubHeading: "Découvrez les garanties de notre Assurance multirisque Almaktab grâce à notre comparatif des options disponibles.",
+      garantiesBoxes: [
+        { icon: "🏢", title: "Dommages matériels" },
+        { icon: "⚖️", title: "Garanties de Responsabilité" },
+        { icon: "🧩", title: "Responsabilité Civile Exploitation" }
+      ]
+    },
+    hirafi: {
+      type: "hirafi",
+      title: "Multirisques Hirafi",
+      subTitle: "Protégez votre activité avec une assurance sur mesure",
+      heroImg: "hirafi-img",
+      cible: "Commerçants, Artisans et Professions Libérales",
+      benefits: [
+        { icon: "🛡️", tag: "PROTECTION SIMPLIFIÉE", title: "Un contrat, plusieurs garanties", desc: "Une formule simple pour protéger son patrimoine professionnel : plusieurs garanties en un seul contrat." },
+        { icon: "⚙️", tag: "COUVERTURE COMPLÈTE", title: "Patrimoine et responsabilités", desc: "Protection des biens professionnels et des responsabilités de l'assuré." }
+      ],
+      garantieHeading: "Comparez et choisissez la garantie qui vous ressemble",
+      garantieSubHeading: "Explorez les garanties de notre Assurance Multirisque HIRAFI avec notre comparatif d'options.",
+      garantiesBoxes: [
+        { icon: "🏢", title: "Dommages matériels" },
+        { icon: "⚖️", title: "Assurances des responsabilités" },
+        { icon: "🧩", title: "Responsabilité civile exploitation" }
+      ]
+    },
+    immeuble: {
+      type: "immeuble",
+      title: "Multirisque Immeuble",
+      subTitle: "Protection complète pour les immeubles et leurs parties communes",
+      heroImg: "immeuble-img",
+      cible: "Propriétaires non-occupants d'immeubles et syndics de copropriété",
+      benefits: [
+        { icon: "🛡️", tag: "PROTECTION COMPLÈTE", title: "Contrat flexible", desc: "Une assurance qui intègre plusieurs garanties en une seule formule." },
+        { icon: "⚙️", tag: "GESTIONNAIRES & PROPRIÉTAIRES", title: "Protection adaptée à votre immeuble", desc: "Une assurance dédiée aux propriétaires non-occupants et aux syndics." }
+      ],
+      garantieHeading: "Trouvez la couverture idéale pour votre immeuble",
+      garantieSubHeading: "Explorez les garanties de notre Assurance Multirisque Immeuble.",
+      garantiesBoxes: [
+        { icon: "🏢", title: "Dommages matériels" },
+        { icon: "⚖️", title: "Assurances des responsabilités" }
+      ]
+    },
+    rc_chasse: {
+      type: "rc_chasse",
+      title: "Responsabilité Civile Chasse",
+      subTitle: "Une protection essentielle pour une chasse responsable",
+      heroImg: "chasse-img",
+      cible: "Toute personne pratiquant la chasse",
+      questionPrompt: "En cas d’accidents ou de dommages lors de la chasse, êtes-vous bien couvert ?",
+      benefits: [
+        { icon: "🛡️", tag: "ASSURANCE SUR MESURE", title: "Garanties regroupées", desc: "Couverture des actes de chasse pouvant causer des dommages aux tiers, aux auxiliaires de la chasse et également en cas de blessures causées aux animaux d'autrui" }
+      ],
+      garantieHeading: "Comparez et Choisissez la Garantie Qui Vous Ressemble",
+      garantieSubHeading: "Découvrez les garanties de notre contrat Responsabilité Civile Chasse.",
+      garantiesBoxes: [
+        { icon: "🎯", title: "Dommages causés aux tiers" },
+        { icon: "🤝", title: "Dommages causés aux auxiliaires de chasse" },
+        { icon: "🐾", title: "Blessures causées aux animaux d'autrui" }
+      ]
+    },
+    individuelle_accident: {
+      type: "individuelle_accident",
+      title: "Individuelle Accident",
+      subTitle: "Une protection financière en cas d'accident corporel",
+      heroImg: "individuelle-img",
+      cible: "Stagiaire, Conducteur de véhicule et Personnel de conduite",
+      benefits: [
+        { icon: "🚗", tag: "VOTRE SÉCURITÉ, NOTRE PRIORITÉ", title: "Une protection sur mesure", desc: "Une assurance solide contre les risques d'accidents pouvant entraîner la mort ou une infirmité permanente et définitive" },
+        { icon: "🏠", tag: "CHOISISSEZ VOTRE PROTECTION", title: "Des options flexibles", desc: "A la souscription, l'assuré choisit parmi les options qui lui sont offertes." }
+      ],
+      garantieHeading: "Comparez et choisissez la garantie qui vous ressemble",
+      garantieSubHeading: "Découvrez les garanties de notre contrat grâce à notre comparatif.",
+      garantiesBoxes: [
+        { icon: "💙", title: "En cas de décès ou de blessures entraînant la mort" },
+        { icon: "⚖️", title: "En cas d’Invalidité Permanente et Définitive" }
+      ]
+    },
+    hayat_education: {
+      type: "hayat_education",
+      title: "Hayat Education",
+      subTitle: "Anticipez l’avenir de vos enfants avec une épargne sur mesure",
+      heroImg: "edu-img",
+      cibleList: [
+        "Parents (âgés de moins de 65 ans à la souscription) souhaitant souscrire au profit de leur enfant ou d’un enfant de leur entourage",
+        "Tous âgés de moins de 18 ans au moment de la souscription"
+      ],
+      benefits: [
+        { icon: "🚗", tag: "CONTRAT FLEXIBLE", title: "Versements selon le budget", desc: "Un contrat accessible : le parent peut effectuer des versements selon son budget" },
+        { icon: "🏠", tag: "FORMULE SOUPLE", title: "Versements flexibles", desc: "Une formule souple : libre choix de la périodicité et du montant des versements." },
+        { icon: "🏘️", tag: "AVANTAGES FISCAUX", title: "Exonération après 10 ans", desc: "Des avantages fiscaux importants : l’assuré bénéficie d’une exonération d’impôts après 10 années." }
+      ]
+    },
+    hayat_education_particulier: {
+      type: "hayat_education_particulier",
+      title: "Hayat Education Particulier",
+      subTitle: "Formule personnalisée pour prémunir le cursus scolaire de vos proches",
+      heroImg: "edu-img",
+      cible: "Toute personne désirant constituer une épargne progressive pour financer les études ou projets de ses proches.",
+      benefits: [
+        { icon: "🚗", tag: "CONTRAT ACCESSIBLE", title: "Versements selon budget", desc: "Un contrat accessible : l’assuré effectue des versements en fonction de son budget" },
+        { icon: "🏠", tag: "ÉPARGNE DISPONIBLE", title: "Accès à tout moment", desc: "Une disponibilité permanente de l’épargne : possibilité de récupérer l’épargne constituée à tout moment." }
+      ],
+      garantieHeading: "Comparez et choisissez la garantie qui vous ressemble",
+      garantieSubHeading: "Découvrez les garanties de notre contrat.",
+      garantiesBoxes: [
+        { icon: "💙", title: "Constitution de l’épargne" },
+        { icon: "⚖️", title: "Règlement sur le rachat et l’avance" },
+        { icon: "🩺", title: "Règlement de l’épargne" }
+      ]
+    },
+    maladie_complementaire: {
+      type: "maladie_complementaire",
+      title: "Assurance Maladie Complémentaire",
+      subTitle: "Un complément pour mieux couvrir vos frais de santé",
+      heroImg: "health-img",
+      cibleList: [
+        "Les travailleurs indépendants et professions libérales",
+        "Les salariés non couverts par une mutuelle complémentaire",
+        "Les retraités affiliés à la CNSS"
+      ],
+      benefits: [
+        { icon: "💳", tag: "SÉCURITÉ FINANCIÈRE", title: "Tranquillité d'esprit", desc: "Une prise en charge globale pour une sérénité au quotidien." },
+        { icon: "🩺", tag: "SANTÉ ACCESSIBLE", title: "Accès aux soins", desc: "Accès facilité à un large réseau d'établissements de soins de qualité." },
+        { icon: "⚖️", tag: "ASSURANCE SUR-MESURE", title: "Protection personnalisée", desc: "Des solutions ajustées à votre situation et celle de votre famille." }
+      ],
+      garantieHeading: "Comparez et choisissez la garantie qui vous ressemble",
+      garantieSubHeading: "Découvrez les garanties de notre contrat Assurance Maladie Complémentaire.",
+      garantiesBoxes: [
+        { icon: "🏥", title: "Hospitalisation chirurgicale et médicale" },
+        { icon: "🩺", title: "Consultations et visites médicales" },
+        { icon: "💊", title: "Soins dentaires et optiques" }
+      ]
+    },
+    sante_international: {
+      type: "sante_international",
+      title: "Assurance Santé International",
+      subTitle: "Une couverture santé globale, au Maroc et à l’international",
+      heroImg: "sante-intl-img",
+      cibleList: [
+        "Résidents au Maroc voyageant à l'étranger",
+        "Expatriés souhaitant une couverture santé internationale",
+        "Toute personne recherchant une prise en charge médicale globale"
+      ],
+      benefits: [
+        { icon: "✈️", tag: "SÉRÉNITÉ ET COUVERTURE GLOBALE", title: "Accès Réseau Mondial", desc: "Accès direct à un réseau mondial d'établissements de santé hautement qualifiés." },
+        { icon: "🌐", tag: "EXPATRIATION ET DÉPLACEMENTS", title: "Voyagez en toute sérénité", desc: "Pour vos séjours d'études, missions pro ou expatriation, une protection adaptée sans frontières." }
+      ],
+      garantieHeading: "Comparez et choisissez la formule Santé International qui vous ressemble",
+      garantieSubHeading: "Découvrez les garanties de notre contrat Assurance Santé International.",
+      garantiesBoxes: [
+        { icon: "🏥", title: "Hospitalisation & Soins d'Urgence", items: ["Prise en charge à 100% des frais d'hospitalisation à l'étranger", "Frais de chirurgie, soins intensifs et honoraires médicaux", "Transport médical d'urgence et rapatriement sanitaire"] },
+        { icon: "🩺", title: "Médecine Courante & Spécialistes", items: ["Consultations de généralistes et spécialistes à l'international", "Examens de laboratoire, radiologie et imagerie médicale", "Pharmacie et médicaments prescrits sur ordonnance"] },
+        { icon: "🌍", title: "Assistance Médicale Internationale", items: ["Plateforme d'assistance accessible 24h/24 et 7j/7", "Téléconsultation médicale globale à distance", "Gestion directe du tiers payant auprès des hôpitaux partenaires"] }
+      ]
+    },
+    obseques: {
+      type: "obseques",
+      title: "Assurance Obsèques",
+      subTitle: "Soutien et accompagnement pour soulager vos proches",
+      heroImg: "obseques-img",
+      cible: "Toute personne âgée de moins de 65 ans à la souscription désireuse d'épargner à ses proches les contraintes financières et organisationnelles liées à ses obsèques.",
+      benefits: [
+        { icon: "🕊️", tag: "SOUTIEN ET TRANQUILLITÉ", title: "Sérénité pour votre famille", desc: "Un capital garanti versé rapidement aux bénéficiaires pour couvrir l'ensemble des frais d'obsèques sans tracas administratifs." },
+        { icon: "🤝", tag: "ACCOMPAGNEMENT DÉDIÉ", title: "Assistance globale et personnalisée", desc: "Une prise en charge complète des démarches administratives et logistiques dans les moments difficiles." }
+      ],
+      garantieHeading: "Comparez et choisissez la garantie qui vous ressemble",
+      garantieSubHeading: "Découvrez les garanties de notre contrat grâce à notre comparatif.",
+      garantiesBoxes: [
+        { title: "En cas de décès du souscripteur / assuré :", items: ["L'assistance transport et rapatriement du corps au lieu d'inhumation.", "La participation aux frais de funérailles à concurrence de la somme assurée."] },
+        { title: "Garantie Assistance en cas de décès :", items: ["Assistance aux démarches administratives.", "Transport du corps du lieu de décès au lieu d'inhumation.", "Prise en charge de la préparation du corps et des formalités d'usage."] }
+      ],
+      noteInfo: "Les prestations d'assistance sont soumises aux conditions générales figurant dans le contrat souscrit."
+    },
+    frais_scolarite: {
+      type: "frais_scolarite",
+      title: "Assurance Frais de Scolarité",
+      subTitle: "Garantissez la continuité des études de vos enfants face aux aléas de la vie",
+      heroImg: "scolarite-img",
+      cibleList: [
+        "Parents d'élèves scolarisés dans un établissement d'enseignement privé ou public",
+        "Tuteur légal désireux d'assurer le versement des frais de scolarité jusqu'à la fin du cursus",
+        "Établissements scolaires souhaitant offrir une garantie globale à l'ensemble de leurs élèves"
+      ],
+      benefits: [
+        { icon: "🎓", tag: "SÉCURITÉ SCOLAIRE", title: "Paiement garanti des études", desc: "En cas de décès ou d'invalidité absolue et définitive (IAD) du parent/tuteur, les frais de scolarité sont entièrement pris en charge." },
+        { icon: "🛡️", tag: "SERÉNITÉ DES FAMILLES", title: "Protection financière complète", desc: "Évite l'interruption du cursus scolaire de l'enfant suite à une perte brutale de revenus familiaux." },
+        { icon: "💼", tag: "ADAPTÉ AUX ÉTABLISSEMENTS", title: "Solution sur mesure pour écoles", desc: "Facilité de souscription collective pour les écoles garantissant une tranquillité totale aux parents d'élèves." }
+      ],
+      garantieHeading: "Couverture et Garanties Frais de Scolarité",
+      garantieSubHeading: "Découvrez les engagements de notre contrat Assurance Frais de Scolarité.",
+      garantiesBoxes: [
+        { icon: "🎓", title: "Prise en Charge des Frais de Scolarité", items: ["Règlement direct des frais de scolarité auprès de l'établissement jusqu'à la fin du cycle scolaire", "Couverture en cas de Décès Tout Cause du souscripteur / tuteur", "Couverture en cas d'Invalidité Absolue et Définitive (IAD)"] },
+        { icon: "🎒", title: "Garanties Complémentaires", items: ["Prise en charge des frais de fournitures et livres scolaires (selon options)", "Assistance et soutien financier pour les activités scolaires indispensables", "Gestion simplifiée des dossiers et versement rapide des prestations"] }
+      ]
+    },
+    rc_generale: {
+      type: "rc_generale",
+      title: "Responsabilité Civile",
+      subTitle: "Protégez-vous contre les conséquences financières des dommages causés à autrui.",
+      heroImg: "rc-img",
+      cible: "Tous les professionnels quel que soit leur domaine d'activité",
+      benefits: [
+        { icon: "🛡️", tag: "ASSURANCE SUR MESURE", title: "Une protection sur mesure", desc: "Couverture des dommages matériels, corporels et immatériels causés aux tiers dans le cadre de l'activité professionnelle de l'assuré." }
+      ],
+      garantieHeading: "Des garantie qui vous ressemble",
+      garantieSubHeading: "Découvrez les garanties de notre contrat grâce à notre comparatif des garanties. Selon votre profil et les caractéristiques de votre véhicule, vous pouvez choisir l'une des formules détaillées ci-dessous.",
+      garantiesBoxes: [
+        { icon: "⚖️", title: "Dommages causés aux tiers du fait de l'activité" },
+        { icon: "🧩", title: "Défense et recours" }
+      ]
+    },
+    rc_scolaire: {
+      type: "rc_scolaire",
+      title: "Responsabilité Civile Scolaire",
+      subTitle: "Une protection complète pour les élèves en cas de dommages ou d'accidents",
+      heroImg: "ecole-img",
+      cible: "Les établissements d'enseignement et leurs préposés",
+      benefits: [
+        { icon: "🛡️", tag: "ASSURANCE SUR MESURE", title: "Une protection scolaire étendue", desc: "Couverture aussi bien de la Responsabilité Civile en cas de dommages matériels et corporels et le versement d'indemnités forfaitaires en cas d'accidents corporels atteignant les élèves." }
+      ],
+      garantieHeading: "Des garantie qui vous ressemble",
+      garantieSubHeading: "Découvrez les garanties de notre contrat grâce à notre comparatif des garanties. Selon votre profil et les caractéristiques de votre véhicule, vous pouvez choisir l'une des formules détaillées ci-dessous.",
+      garantiesBoxes: [
+        { icon: "🛡️", title: "Responsabilité Civile et Protection des Élèves" },
+        { icon: "📝", title: "Indemnités en cas d'Accidents Corporels Scolaires" }
+      ]
+    },
+    incendie: {
+      type: "incendie",
+      title: "Assurance Incendie (Explosion)",
+      subTitle: "Une protection complète pour vos locaux et votre habitation",
+      heroImg: "incendie-img",
+      cibleHeading: "Cible",
+      cibleList: [
+        "Entreprises, Professions Libérales (bureaux, administrations…), pour assurer les locaux professionnels",
+        "Particuliers, pour leur habitation"
+      ],
+      benefits: [
+        { icon: "🔥", tag: "PROTECTION INCENDIE & EXPLOSION", title: "Couverture complète, toutes origines", desc: "Une couverture solide contre les risques d'incendie et d'explosion, quelle que soit leur origine." },
+        { icon: "⚙️", tag: "GARANTIES ÉTENDUES", title: "Protection renforcée, adaptée", desc: "Des extensions de garanties adaptées pour une couverture plus sûre." }
+      ],
+      garantieHeading: "Comparez et choisissez la garantie qui vous ressemble",
+      garantieSubHeading: "Découvrez les garanties de notre Assurance Incendie (Explosion) grâce à notre comparatif des options disponibles.",
+      garantiesBoxes: [
+        { icon: "🏠", title: "Dommages matériels", items: ["Incendie, foudre et explosion", "Dégâts des eaux", "Bris de glaces"] },
+        { icon: "⚖️", title: "Assurances des Responsabilités", items: ["Recours des voisins et des tiers", "Recours des locataires"] },
+        { icon: "🧩", title: "Responsabilité Civile Exploitation", items: ["Dommages causés aux tiers du fait de l'activité", "Défense et recours"] }
+      ]
+    },
+    accident_travail: {
+      type: "accident_travail",
+      title: "Accident de Travail",
+      subTitle: "Protection complète pour vos employés en cas d'accidents liés au travail ou au trajet.",
+      heroImg: "travail-img",
+      cibleHeading: "Depuis le 23 juillet 2002, l'assurance Accident de Travail est obligatoire",
+      cibleList: [
+        "Toutes les entreprises privées affiliées à la CNSS",
+        "Les salariés des établissements publics ne relevant pas de la fonction publique ou du régime de sécurité sociale",
+        "Les agents des collectivités locales temporaires, occasionnels, journaliers et contractuels"
+      ],
+      benefits: [
+        { icon: "👷", tag: "COUVERTURE PROFESSIONNELLE", title: "Sur les lieux de travail", desc: "Couverture en cas d'accident survenu par le fait ou à l'occasion du travail." },
+        { icon: "🚗", tag: "DÉPLACEMENTS PROFESSIONNELS", title: "Et au-delà du bureau", desc: "Cette couverture s'étend également aux déplacements professionnels effectués." }
+      ],
+      garantieHeading: "Des garanties qui vous ressemblent",
+      garantieSubHeading: "L'assurance Accident de Travail couvre les indemnités, rentes, frais médicaux et d'hospitalisation en cas d'accident lié au travail. Elle peut aussi s'étendre aux maladies professionnelles pour une protection complète.",
+      garantiesBoxes: [
+        { icon: "❤️", title: "Garanties de base", items: ["Couverture en cas d'accident survenu par le fait ou à l'occasion du travail", "Extension aux déplacements professionnels effectués"] },
+        { icon: "⚖️", title: "Extension de garantie" }
+      ]
+    },
+    perte_exploitation: {
+      type: "perte_exploitation",
+      title: "Perte d'Exploitation",
+      subTitle: "Protégez votre entreprise contre les pertes financières liées aux interruptions imprévues",
+      heroImg: "perte-exploitation-img",
+      cible: "Entreprises industrielle, commerciales ou de services",
+      benefits: [
+        { icon: "⚠️🛡️", tag: "ASSURANCE SUR MESURE", title: "Protection contre les interruptions et frais", desc: "Une couverture optimale contre les dépenses financières en cas d'interruption ou de réduction d'activité suite à un sinistre, ainsi qu'en cas de frais supplémentaires d'exploitation." }
+      ],
+      garantieHeading: "Des garantie qui vous ressemble",
+      garantieSubHeading: "Découvrez les garanties de notre contrat grâce à notre comparatif des garanties. Selon votre profil et les caractéristiques de votre véhicule, vous pouvez choisir l'une des formules détaillées ci-dessous.",
+      garantiesBoxes: [
+        { icon: "💰📈", title: "Paiement d'une indemnité correspondant à la perte d'exploitation résultant" }
+      ]
+    },
+    multirisque_entreprises: {
+      type: "multirisque_entreprises",
+      title: "Multirisque Entreprises",
+      subTitle: "Protection complète des biens et des finances de votre entreprise contre les sinistres",
+      heroImg: "entreprises-img",
+      cible: "Entreprises industrielles et commerciale",
+      benefits: [
+        { icon: "📋", tag: "PROTECTION GLOBALE", title: "Un contrat regroupant plusieurs garanties", desc: "Une couverture solide pour les biens matériels de l'entreprise." }
+      ],
+      garantieHeading: "Comparez et choisissez la garantie qui vous ressemble",
+      garantieSubHeading: "Découvrez les garanties de notre Assurance multirisque Entreprises grâce à notre comparatif des options disponibles. Selon votre activité et les spécificités de vos locaux, choisissez l'une de nos formules adaptées.",
+      garantiesBoxes: [
+        { title: "Dommages matériels" },
+        { title: "Risques de responsabilité" },
+        { title: "Extensions de garantie" }
+      ]
+    },
+    hotels_restaurants: {
+      type: "hotels_restaurants",
+      title: "Multirisque Hôtels — Restaurants",
+      subTitle: "Protégez votre activité en toute sérénité",
+      heroImg: "hotel-img",
+      cible: "Commerçants, Entrepreneurs et professions libérales",
+      benefits: [
+        { icon: "🛡️⚠️", tag: "PROTECTION PERSONNALISÉE", title: "Un contrat ajusté à vos besoins", desc: "Une solution flexible qui s'adapte parfaitement à vos exigences en assurance." },
+        { icon: "⚙️", tag: "PATRIMOINE ET RESPONSABILITÉ", title: "Une protection complète", desc: "Une couverture pour vos biens professionnels et votre responsabilité civile en cas de litige ou de dommages." }
+      ],
+      garantieHeading: "Trouvez la garantie adaptée à votre activité",
+      garantieSubHeading: "Explorez les garanties de notre Assurance Multirisque Cafés, Hôtels et Restaurants et comparez les options disponibles. Sélectionnez la formule qui correspond le mieux à vos besoins et à vos locaux.",
+      garantiesBoxes: [
+        { title: "Dommages matériels" },
+        { title: "Assurances des Responsabilités" },
+        { title: "Responsabilité Civile Exploitation" }
+      ]
+    },
+    bris_machines: {
+      type: "bris_machines",
+      title: "Bris de Machines",
+      subTitle: "Protection essentielle pour vos machines et équipements",
+      cible: "Toutes entreprises souhaitant protéger ses machines et installations techniques.",
+      benefits: [
+        { icon: "🔧", tag: "BRIS DE MACHINES", title: "Dommages couverts", desc: "Une garantie optimale contre les dommages matériels pouvant affecter les machines." },
+        { icon: "🛡️", tag: "COUVERTURE CONTINUE", title: "Biens assurés en activité ou au repos", desc: "Les biens assurés sont couverts qu'ils soient en activité ou au repos." }
+      ],
+      garantieHeading: "Des garantie qui vous ressemble",
+      garantieSubHeading: "L'assurance Bris de Machines couvre les équipements, installations et matériels en activité, au repos ou en déplacement au sein de l'entreprise. Elle garantit contre les dommages accidentels, y compris ceux liés à des erreurs humaines, des facteurs techniques ou des causes extérieures. Une protection complète contre les risques imprévus affectant les machines et appareils.",
+      garantiesBoxes: [
+        { icon: "⚙️", title: "Biens assurés", items: ["Machines et équipements de production", "Installations techniques et industrielles", "Matériel en activité, au repos ou en déplacement"] },
+        { icon: "⚡", title: "Évènements assurés", items: ["Erreurs humaines de manipulation", "Défauts techniques et défaillances mécaniques", "Causes extérieures accidentelles"] }
+      ]
+    },
+    risques_informatiques: {
+      type: "risques_informatiques",
+      title: "Tous Risques Informatiques",
+      subTitle: "Protégez vos installations informatiques contre les imprévus",
+      cible: "Entreprises industrielles, commerciales ou de services",
+      benefits: [
+        { icon: "💻", tag: "SÉCURITÉ INFORMATIQUE", title: "Matériel, données et logiciels protégés", desc: "L'assurance Tous Risques Informatiques couvre les installations informatiques mais aussi les supports d'information et les logiciels de base." },
+        { icon: "🏆", tag: "SINISTRES IMPRÉVISIBLES", title: "Couverture complète", desc: "Qu'ils soient d'origine externe, mécanique, électrique ou autre, les évènements accidentels, soudains et imprévisibles sont garantis." }
+      ],
+      garantieHeading: "Des garantie qui vous ressemble",
+      garantieSubHeading: "L'assurance Tous Risques Informatiques protège les installations informatiques, périphériques et logiciels contre les événements accidentels, mécaniques ou électriques. Elle couvre également les frais d'exploitation liés à l'interruption des systèmes et la reconstitution des données perdues.",
+      garantiesBoxes: [
+        { icon: "🖥️", title: "Biens assurés", items: ["Matériel informatique et périphériques", "Supports d'information et données", "Logiciels de base et applicatifs"] },
+        { icon: "⚡", title: "Evènements assurés", items: ["Incendie, dégât des eaux, court-circuit", "Chute, choc et vandalisme", "Défaillance mécanique ou électrique"] },
+        { icon: "➕", title: "Garanties complémentaires", items: ["Frais supplémentaires d'exploitation", "Reconstitution des données perdues", "Vol du matériel informatique"] }
+      ]
+    },
+    risques_chantiers: {
+      type: "risques_chantiers",
+      title: "Tous Risques Chantiers ALBINAA",
+      subTitle: "Assurance décennale complète pour les intervenants dans la construction",
+      cibleList: [
+        "Le maîtrise d'ouvrage",
+        "Les entreprises de construction, y compris l'ensemble des sous-traitants, qui exécutent l'ouvrage"
+      ],
+      benefits: [
+        { icon: "🏗️", tag: "COUVERTURE COMPLÈTE DES TRAVAUX", title: "Sécurité assurée du début à la fin", desc: "Une couverture qui s'étend de l'installation du chantier jusqu'à la réception de l'ouvrage." },
+        { icon: "🛡️", tag: "PROTECTION PROLONGÉE", title: "Option de prolongation", desc: "L'assuré peut bénéficier d'une prolongation de sa couverture pour une période supplémentaire, selon ses besoins." }
+      ],
+      garantieHeading: "Des garantie qui vous ressemble",
+      garantieSubHeading: "L'assurance RC Décennale ALBINAA couvre les risques de malfaçons, tels que l'erreur de conception, la faute d'exécution, les défauts de matériaux et les pathologies liées au sol, pendant la période de garantie décennale.",
+      garantiesBoxes: [
+        { icon: "👷", title: "Les risques garantis", items: ["Erreur de conception", "Faute d'exécution", "Défauts de matériaux", "Pathologies liées au sol"] },
+        { icon: "⚙️", title: "Contrat adaptable", items: ["Prolongation selon vos besoins", "L'assuré peut personnaliser son contrat en ajoutant des extensions de garanties en fonction de ses besoins."] }
+      ]
+    },
+    sante_collective: {
+      type: "sante_collective",
+      title: "Assurance Maladie Complémentaire",
+      subTitle: "Un complément essentiel pour vos remboursements de santé",
+      cible: "Tout employeur peut faire bénéficier ses collaborateurs affiliés au régime de la Caisse Nationale de Sécurité Sociale (CNSS)",
+      benefits: [
+        { icon: "🔄", tag: "REMBOURSEMENT SIMPLIFIÉ", title: "Déposez, recevez", desc: "Un système de guichet unique : vous déposez votre dossier maladie à une agence CNSS et vous recevez votre règlement." },
+        { icon: "🏠", tag: "GARANTIE COMPLÈTE", title: "Décès ou Invalidité inclus", desc: "Une garantie à la fois Décès toutes causes ou Invalidité absolue et définitive en inclusion." },
+        { icon: "🚗", tag: "PROTECTION FAMILIALE", title: "Une offre complète pour tous", desc: "Une offre pour toute la famille." }
+      ],
+      garantieHeading: "Des garantie qui vous ressemble",
+      garantieSubHeading: "Notre couverture de santé complète, vous permet de bénéficier d'un remboursement optimal pour vos dépenses de santé. Profitez d'une protection totale et adaptée à vos besoins médicaux.",
+      garantiesBoxes: [
+        { icon: "🏥", title: "Hospitalisation" },
+        { icon: "🦷", title: "Frais dentaires" },
+        { icon: "💊", title: "Frais pharmaceutiques" },
+        { icon: "👶", title: "Maternité" },
+        { icon: "👓", title: "Optique" },
+        { icon: "🩺", title: "Soins médicaux" }
+      ]
+    },
+    corps: {
+      type: "corps",
+      title: "Assurance Corps",
+      subTitle: "Pêche, commerce, port et plaisance inclus",
+      heroImg: "corps-img",
+      cible: "Toute personne physique ou morale souhaitant assurer ses navires et équipements maritimes contre les risques divers.",
+      feature: {
+        tag: "PROTECTION GLOBALE POUR VOS CORPS ET NAVIRES",
+        title: "Pêche, commerce, port et plaisance inclus",
+        desc: "L'assurance Corps offre une protection étendue pour les corps de pêche, de commerce, de plaisance ainsi que pour le matériel de port."
+      },
+      garantieHeading: "Des garantie qui vous ressemble",
+      garantieSubHeading: "L'assurance Corps de commerce, de pêche et matériel de port offre une couverture complète contre les pertes totales, avaries, recours des tiers, assistance et délaissement. Elle s'adapte aux spécificités des unités en bois, ciment ou tout autre matériau, garantissant une protection optimale",
+      garantiesBoxes: [
+        { icon: "🚢", title: "Corps de commerce" },
+        { icon: "🎣", title: "Corps de pêche" },
+        { icon: "⚓", title: "Matériel de port" }
+      ]
+    },
+    transport_facultes: {
+      type: "transport_facultes",
+      title: "Assurance Transport Facultés",
+      subTitle: "Des solutions sur mesure pour sécuriser vos marchandises",
+      heroImg: "transport-facultes-img",
+      cible: "Importateurs et exportateurs, commissionnaires de transport …",
+      benefits: [
+        { icon: "📋", tag: "ASSURANCE ADAPTÉE À VOTRE ACTIVITÉ.", title: "Adaptez votre couverture", desc: "L'assuré peut choisir la police d'assurance adaptée à son activité, garantissant ainsi une couverture sur mesure." },
+        { icon: "🛡️➕", tag: "GARANTIES SUPPLÉMENTAIRES", title: "Adaptez votre assurance", desc: "L'assuré peut personnaliser son contrat en ajoutant des extensions de garanties pour une protection optimale." }
+      ],
+      garantieHeading: "Des garantie qui vous ressemble",
+      garantieSubHeading: "Cette assurance couvre les marchandises durant leur transport, en cas d'accidents du véhicule. Les assurés peuvent choisir parmi diverses options et personnaliser leur contrat avec des extensions de garanties en fonction de leurs besoins",
+      garantiesBoxes: [
+        { icon: "🏗️", title: "Garanties :" }
+      ]
+    },
+    transport_marchandises: {
+      type: "transport_marchandises",
+      title: "Assurance Transport des marchandises",
+      heroImg: "transport-marchandises-img",
+      cibleList: [
+        "Transporteurs nationaux",
+        "Toute personne physique ou morale souhaitant assurer, pour son compte, ses marchandises transportées à l'intérieur du Maroc"
+      ],
+      benefits: [
+        { icon: "🛡️", tag: "COUVERTURE DES MARCHANDISES", title: "Couverture complète et responsabilité civile", desc: "L'assurance ne couvre pas seulement les marchandises de l'assuré, mais aussi sa responsabilité civile vis-à-vis des marchandises qui lui sont confiées" },
+        { icon: "🧩", tag: "CONTRATS SUR MESURE", title: "Des solutions adaptées", desc: "Des formules de contrat adaptées aux besoins de chaque client" },
+        { icon: "🛡️🔍", tag: "EXTENSIONS DE GARANTIES", title: "une couverture renforcée", desc: "Des extensions de garanties pour une couverture plus sûre" }
+      ],
+      garantieHeading: "Des garantie qui vous ressemble",
+      garantieSubHeading: "L'assurance couvre les marchandises contre divers accidents survenant pendant le transport, tels que le heurt, renversement, ou incendie. Des extensions de garantie sont proposées, incluant le vol et les frais de sauvetage, ainsi que des risques liés aux opérations de chargement et déchargement. Elle couvre également des risques naturels comme les inondations, les tempêtes, et autres événements imprévus.",
+      garantiesBoxes: [
+        { icon: "🚛", title: "Garanties :" },
+        { icon: "⚖️", title: "Extensions de garanties :" },
+        { icon: "🏠", title: "Les risques garantis :" }
+      ]
+    }
+  };
+
+  var modalContent = document.getElementById('modalContent');
+
+  function openProductModalByKey(prodKey) {
+    var data = productData[prodKey];
+    if(!data) return;
+
+    var html = '';
+
+    if ([
+      "auto","habitation","pro_maktab","hirafi","immeuble","rc_chasse","individuelle_accident",
+      "hayat_education","hayat_education_particulier","maladie_complementaire","sante_international",
+      "obseques","frais_scolarite","rc_generale","rc_scolaire","incendie","accident_travail"
+    ].includes(data.type)) {
+      var cibleListArr = data.cibleList || (data.cible ? [data.cible] : []);
+      html = `
+        <div class="modal-header-text">
+          <h2>${data.title}</h2>
+          <p style="margin-top:0.6rem; font-size:1.1rem; font-weight:500; color:var(--muted);">${data.subTitle}</p>
+        </div>
+        <div class="modal-body">
+          <div class="modal-cible-banner">
+            <h4>${data.cibleHeading || 'Cible'}</h4>
+            <ul style="list-style: none; padding-left: 0; margin: 1rem 0 1.4rem;">
+              ${cibleListArr.map(c => `<li style="position: relative; padding-left: 1.6rem; margin-bottom: 0.6rem; font-size: 0.95rem; line-height: 1.4;">✓ ${c}</li>`).join('')}
+            </ul>
+            <div class="modal-btn-row">
+              <button class="modal-inner-btn" onclick="openRecallPopup()">Me faire rappeler</button>
+            </div>
+          </div>
+          ${data.benefits && data.benefits.length ? `<h4 class="modal-section-title">Bénéfices Client</h4>` : ''}
+          <div class="benefits-cards-grid">
+            ${(data.benefits || []).map(b => `
+              <div class="b-card">
+                <div class="b-card-icon">${b.icon}</div>
+                <div>
+                  <span class="b-card-tag">${b.tag}</span>
+                  <h5 class="b-card-title">${b.title}</h5>
+                  <p class="b-card-desc">${b.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          ${data.garantieHeading ? `
+            <div style="text-align: center; margin-top: 1.5rem;">
+              <p class="eyebrow" style="color:var(--blue-soft);">— Nos Garanties —</p>
+              <h3 style="font-size: 1.5rem; color: var(--blue-deep); margin: 0.4rem 0;">${data.garantieHeading}</h3>
+              <p style="color: var(--muted); font-size: 0.92rem; max-width: 520px; margin: 0 auto 1.5rem;">${data.garantieSubHeading || ''}</p>
+            </div>
+          ` : ''}
+          ${data.garantiesBoxes ? `
+            <div class="modal-garanties-section">
+              ${data.garantiesBoxes.map(g => `
+                <div class="garantie-box">
+                  ${g.icon ? `<div style="font-size: 2.2rem; margin-bottom: 0.5rem;">${g.icon}</div>` : ''}
+                  <h5>${g.title}</h5>
+                  ${g.items ? `<ul style="margin-top:0.6rem;">${g.items.map(it => `<li>${it}</li>`).join('')}</ul>` : ''}
+                </div>
+              `).join('')}
+              ${data.noteInfo ? `<div style="text-align: center; font-size: 0.82rem; opacity: 0.85; margin-top: 1rem; color: var(--white); font-style: italic;">${data.noteInfo}</div>` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    } else if (data.type === "bris_machines") {
+      html = `
+        <div class="modal-header-text">
+          <h2>${data.title}</h2>
+          <p style="margin-top:0.6rem; font-size:1.1rem; font-weight:500; color:var(--muted);">${data.subTitle}</p>
+        </div>
+        <div class="modal-body">
+          <div class="modal-cible-banner">
+            <h4>Cible</h4>
+            <p>${data.cible}</p>
+            <div class="modal-btn-row">
+              <button class="modal-inner-btn" onclick="openRecallPopup()">Me faire rappeler</button>
+            </div>
+          </div>
+          <h4 class="modal-section-title">Bénéfices Client</h4>
+          <div class="benefits-cards-grid">
+            ${data.benefits.map(b => `
+              <div class="b-card">
+                <div class="b-card-icon">${b.icon}</div>
+                <div>
+                  <span class="b-card-tag">${b.tag}</span>
+                  <h5 class="b-card-title">${b.title}</h5>
+                  <p class="b-card-desc">${b.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div style="text-align: center; margin-top: 1.5rem;">
+            <p class="eyebrow" style="color:var(--blue-soft);">— Nos Garanties —</p>
+            <h3 style="font-size: 1.5rem; color: var(--blue-deep); margin: 0.4rem 0;">${data.garantieHeading}</h3>
+            <p style="color: var(--muted); font-size: 0.92rem; max-width: 520px; margin: 0 auto 1.5rem;">${data.garantieSubHeading}</p>
+          </div>
+          <div class="modal-garanties-section">
+            ${data.garantiesBoxes.map(g => `
+              <div class="garantie-box">
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">${g.icon}</div>
+                <h5>${g.title}</h5>
+                ${g.items ? `<ul style="margin-top:0.6rem;">${g.items.map(it => `<li>${it}</li>`).join('')}</ul>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if (data.type === "risques_informatiques") {
+      html = `
+        <div class="modal-header-text">
+          <h2>${data.title}</h2>
+          <p style="margin-top:0.6rem; font-size:1.1rem; font-weight:500; color:var(--muted);">${data.subTitle}</p>
+        </div>
+        <div class="modal-body">
+          <div class="modal-cible-banner">
+            <h4>Cible</h4>
+            <p>${data.cible}</p>
+            <div class="modal-btn-row">
+              <button class="modal-inner-btn" onclick="openRecallPopup()">Me faire rappeler</button>
+            </div>
+          </div>
+          <h4 class="modal-section-title">Bénéfices Client</h4>
+          <div class="benefits-cards-grid">
+            ${data.benefits.map(b => `
+              <div class="b-card">
+                <div class="b-card-icon">${b.icon}</div>
+                <div>
+                  <span class="b-card-tag">${b.tag}</span>
+                  <h5 class="b-card-title">${b.title}</h5>
+                  <p class="b-card-desc">${b.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div style="text-align: center; margin-top: 1.5rem;">
+            <p class="eyebrow" style="color:var(--blue-soft);">— Nos Garanties —</p>
+            <h3 style="font-size: 1.5rem; color: var(--blue-deep); margin: 0.4rem 0;">${data.garantieHeading}</h3>
+            <p style="color: var(--muted); font-size: 0.92rem; max-width: 520px; margin: 0 auto 1.5rem;">${data.garantieSubHeading}</p>
+          </div>
+          <div class="modal-garanties-section">
+            ${data.garantiesBoxes.map(g => `
+              <div class="garantie-box">
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">${g.icon}</div>
+                <h5>${g.title}</h5>
+                ${g.items ? `<ul style="margin-top:0.6rem;">${g.items.map(it => `<li>${it}</li>`).join('')}</ul>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if (data.type === "risques_chantiers") {
+      html = `
+        <div class="modal-header-text">
+          <h2>${data.title}</h2>
+          <p style="margin-top:0.6rem; font-size:1.1rem; font-weight:500; color:var(--muted);">${data.subTitle}</p>
+        </div>
+        <div class="modal-body">
+          <div class="modal-cible-banner">
+            <h4>Cible</h4>
+            <p style="margin-bottom:0.6rem;">Peuvent avoir qualité d'assuré :</p>
+            <ul style="list-style:none; padding-left:0; margin-bottom:1.4rem;">
+              ${data.cibleList.map(c => `<li style="position:relative; padding-left:1.6rem; margin-bottom:0.6rem; font-size:0.95rem; line-height:1.4;">✓ ${c}</li>`).join('')}
+            </ul>
+            <div class="modal-btn-row">
+              <button class="modal-inner-btn" onclick="openRecallPopup()">Me faire rappeler</button>
+            </div>
+          </div>
+          <h4 class="modal-section-title">Bénéfices Client</h4>
+          <div class="benefits-cards-grid">
+            ${data.benefits.map(b => `
+              <div class="b-card">
+                <div class="b-card-icon">${b.icon}</div>
+                <div>
+                  <span class="b-card-tag">${b.tag}</span>
+                  <h5 class="b-card-title">${b.title}</h5>
+                  <p class="b-card-desc">${b.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div style="text-align: center; margin-top: 1.5rem;">
+            <p class="eyebrow" style="color:var(--blue-soft);">— Nos Garanties —</p>
+            <h3 style="font-size: 1.5rem; color: var(--blue-deep); margin: 0.4rem 0;">${data.garantieHeading}</h3>
+            <p style="color: var(--muted); font-size: 0.92rem; max-width: 520px; margin: 0 auto 1.5rem;">${data.garantieSubHeading}</p>
+          </div>
+          <div class="modal-garanties-section">
+            ${data.garantiesBoxes.map(g => `
+              <div class="garantie-box">
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">${g.icon}</div>
+                <h5>${g.title}</h5>
+                ${g.items ? `<ul style="margin-top:0.6rem;">${g.items.map(it => `<li>${it}</li>`).join('')}</ul>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if (data.type === "sante_collective") {
+      html = `
+        <div class="modal-header-text">
+          <h2>${data.title}</h2>
+          <p style="margin-top:0.6rem; font-size:1.1rem; font-weight:500; color:var(--muted);">${data.subTitle}</p>
+        </div>
+        <div class="modal-body">
+          <div class="modal-cible-banner">
+            <h4>Cible</h4>
+            <p>${data.cible}</p>
+            <div class="modal-btn-row">
+              <button class="modal-inner-btn" onclick="openRecallPopup()">Me faire rappeler</button>
+            </div>
+          </div>
+          <h4 class="modal-section-title">Bénéfices Client</h4>
+          <div class="benefits-cards-grid">
+            ${data.benefits.map(b => `
+              <div class="b-card">
+                <div class="b-card-icon">${b.icon}</div>
+                <div>
+                  <span class="b-card-tag">${b.tag}</span>
+                  <h5 class="b-card-title">${b.title}</h5>
+                  <p class="b-card-desc">${b.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div style="text-align: center; margin-top: 1.5rem;">
+            <p class="eyebrow" style="color:var(--blue-soft);">— Nos Garanties —</p>
+            <h3 style="font-size: 1.5rem; color: var(--blue-deep); margin: 0.4rem 0;">${data.garantieHeading}</h3>
+            <p style="color: var(--muted); font-size: 0.92rem; max-width: 520px; margin: 0 auto 1.5rem;">${data.garantieSubHeading}</p>
+          </div>
+          <div class="modal-garanties-section">
+            ${data.garantiesBoxes.map(g => `
+              <div class="garantie-box">
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">${g.icon}</div>
+                <h5>${g.title}</h5>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if (data.type === "corps") {
+      html = `
+        <div class="modal-header-text">
+          <h2>${data.title}</h2>
+        </div>
+        <div class="modal-body">
+          <div class="modal-cible-banner">
+            <h4>Cible</h4>
+            <p>${data.cible}</p>
+            <div class="modal-btn-row">
+              <button class="modal-inner-btn" onclick="openRecallPopup()">Me faire rappeler</button>
+            </div>
+          </div>
+          <h4 class="modal-section-title">Bénéfices Client</h4>
+          <div class="modal-feature-card">
+            <span class="feature-tag">${data.feature.tag}</span>
+            <h3>${data.feature.title}</h3>
+            <p>${data.feature.desc}</p>
+          </div>
+          <div class="modal-garanties-section">
+            <div class="modal-garanties-header">
+              <span class="dash-eyebrow">— Nos Garanties —</span>
+              <h4>${data.garantieHeading}</h4>
+              <p>${data.garantieSubHeading}</p>
+            </div>
+            ${data.garantiesBoxes.map(g => `
+              <div class="garantie-box">
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">${g.icon}</div>
+                <h5>${g.title}</h5>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if (data.type === "transport_facultes") {
+      html = `
+        <div class="modal-header-text">
+          <h2>${data.title}</h2>
+          <p style="margin-top:0.6rem; font-size:1.1rem; font-weight:500; color:var(--muted);">${data.subTitle}</p>
+        </div>
+        <div class="modal-body">
+          <div class="modal-cible-banner">
+            <h4>Cible</h4>
+            <p>${data.cible}</p>
+            <div class="modal-btn-row">
+              <button class="modal-inner-btn" onclick="openRecallPopup()">Me faire rappeler</button>
+            </div>
+          </div>
+          <h4 class="modal-section-title">Bénéfices Client</h4>
+          <div class="benefits-cards-grid">
+            ${data.benefits.map(b => `
+              <div class="b-card">
+                <div class="b-card-icon">${b.icon}</div>
+                <div>
+                  <span class="b-card-tag">${b.tag}</span>
+                  <h5 class="b-card-title">${b.title}</h5>
+                  <p class="b-card-desc">${b.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="modal-garanties-section">
+            <div class="modal-garanties-header">
+              <span class="dash-eyebrow">— Nos Garanties —</span>
+              <h4>${data.garantieHeading}</h4>
+              <p>${data.garantieSubHeading}</p>
+            </div>
+            ${data.garantiesBoxes.map(g => `
+              <div class="garantie-box">
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">${g.icon}</div>
+                <h5>${g.title}</h5>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if (data.type === "transport_marchandises") {
+      html = `
+        <div class="modal-header-text">
+          <h2>${data.title}</h2>
+        </div>
+        <div class="modal-body">
+          <div class="modal-cible-banner">
+            <h4>Cible</h4>
+            <ul style="list-style:none; padding-left:0; margin-bottom:1.4rem;">
+              ${data.cibleList.map(c => `<li style="position:relative; padding-left:1.6rem; margin-bottom:0.6rem; font-size:0.95rem; line-height:1.4;">✓ ${c}</li>`).join('')}
+            </ul>
+            <div class="modal-btn-row">
+              <button class="modal-inner-btn" onclick="openRecallPopup()">Me faire rappeler</button>
+            </div>
+          </div>
+          <h4 class="modal-section-title">Bénéfices Client</h4>
+          <div class="benefits-cards-grid">
+            ${data.benefits.map(b => `
+              <div class="b-card">
+                <div class="b-card-icon">${b.icon}</div>
+                <div>
+                  <span class="b-card-tag">${b.tag}</span>
+                  <h5 class="b-card-title">${b.title}</h5>
+                  <p class="b-card-desc">${b.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="modal-garanties-section">
+            <div class="modal-garanties-header">
+              <span class="dash-eyebrow">— Nos Garanties —</span>
+              <h4>${data.garantieHeading}</h4>
+              <p>${data.garantieSubHeading}</p>
+            </div>
+            ${data.garantiesBoxes.map(g => `
+              <div class="garantie-box">
+                <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">${g.icon}</div>
+                <h5>${g.title}</h5>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else {
+      // DEFAULT TEMPLATE FOR OTHER PRODUCTS
+      html = `
+        <div class="modal-header-text">
+          <h2>${data.title}</h2>
+          <p style="margin-top:0.6rem; font-size:1.1rem; font-weight:500; color:var(--muted);">${data.subTitle}</p>
+        </div>
+        <div class="modal-body">
+          ${data.intro ? `<p style="text-align:center; color:var(--muted); font-size:0.95rem; max-width:560px; margin:0 auto;">${data.intro}</p>` : ''}
+          <div class="modal-cible-banner">
+            <h4>Cible</h4>
+            <p>${data.cible}</p>
+            <div class="modal-btn-row">
+              <button class="modal-inner-btn" onclick="openRecallPopup()">Me faire rappeler</button>
+            </div>
+          </div>
+          ${data.benefits && data.benefits.length ? `<h4 class="modal-section-title">Bénéfices Client</h4>` : ''}
+          <div class="benefits-cards-grid">
+            ${data.benefits.map(b => `
+              <div class="b-card">
+                <div class="b-card-icon">${b.icon}</div>
+                <div>
+                  <span class="b-card-tag">${b.tag}</span>
+                  <h5 class="b-card-title">${b.title}</h5>
+                  <p class="b-card-desc">${b.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          ${data.garantieHeading ? `
+            <div style="text-align: center; margin-top: 1.5rem;">
+              <p class="eyebrow" style="color:var(--blue-soft);">— Nos Garanties —</p>
+              <h3 style="font-size: 1.5rem; color: var(--blue-deep); margin: 0.4rem 0;">${data.garantieHeading}</h3>
+              <p style="color: var(--muted); font-size: 0.92rem; max-width: 520px; margin: 0 auto 1.5rem;">${data.garantieSubHeading}</p>
+            </div>
+          ` : ''}
+          ${data.garantiesBoxes ? `
+            <div class="modal-garanties-section">
+              ${data.garantiesBoxes.map(g => `
+                <div class="garantie-box">
+                  <h5>${g.title}</h5>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    modalContent.innerHTML = html;
+    productModal.classList.add('active');
+  }
+
+  // BIND CARD CLICK EVENTS
+  document.querySelectorAll('.card[data-product]').forEach(function(card) {
+    card.addEventListener('click', function() {
+      var prodKey = card.getAttribute('data-product');
+      openProductModalByKey(prodKey);
+    });
+  });
+
+  // BIND MOBILE MENU PRODUCT LINKS
+  document.querySelectorAll('.mobile-product-link').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      mobileMenu.classList.remove('active');
+      var prodKey = link.getAttribute('data-prod');
+      openProductModalByKey(prodKey);
+    });
+  });
+</script>
+</body>
+</html>
